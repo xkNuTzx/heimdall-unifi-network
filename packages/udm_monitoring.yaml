@@ -1,0 +1,649 @@
+# UDM Pro SNMP telemetry package for Home Assistant
+# Target: 192.168.X.X
+#
+# Required in /config/configuration.yaml:
+# homeassistant:
+#   packages: !include_dir_named packages
+#
+# Required in /config/secrets.yaml:
+# udm_snmp_community: <your read-only SNMP community>
+
+sensor:
+  # SFP+ 1 (ifIndex 3)
+  - platform: snmp
+    name: UDM SFP1 In Bytes
+    unique_id: udm_sfp1_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.3
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM SFP1 Out Bytes
+    unique_id: udm_sfp1_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.3
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # SFP+ 2 (ifIndex 5)
+  - platform: snmp
+    name: UDM SFP2 In Bytes
+    unique_id: udm_sfp2_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.5
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM SFP2 Out Bytes
+    unique_id: udm_sfp2_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.5
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Physical WAN Port 9 (ifIndex 4). This is the RJ45 WAN interface;
+  # SFP+ 1 remains the active WAN path used for the WAN charts.
+  - platform: snmp
+    name: UDM WAN9 In Bytes
+    unique_id: udm_wan9_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.4
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM WAN9 Out Bytes
+    unique_id: udm_wan9_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.4
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # LAN 1 (ifIndex 14; eth0)
+  - platform: snmp
+    name: UDM LAN1 In Bytes
+    unique_id: udm_lan1_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.14
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN1 Out Bytes
+    unique_id: udm_lan1_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.14
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # LAN 2 (ifIndex 15; eth1)
+  - platform: snmp
+    name: UDM LAN2 In Bytes
+    unique_id: udm_lan2_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.15
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN2 Out Bytes
+    unique_id: udm_lan2_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.15
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # LAN 3 (ifIndex 16; eth2)
+  - platform: snmp
+    name: UDM LAN3 In Bytes
+    unique_id: udm_lan3_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.16
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN3 Out Bytes
+    unique_id: udm_lan3_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.16
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # LAN 4 (ifIndex 17; eth3)
+  - platform: snmp
+    name: UDM LAN4 In Bytes
+    unique_id: udm_lan4_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.17
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN4 Out Bytes
+    unique_id: udm_lan4_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.17
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # LAN 5 (ifIndex 18; eth4)
+  - platform: snmp
+    name: UDM LAN5 In Bytes
+    unique_id: udm_lan5_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.18
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN5 Out Bytes
+    unique_id: udm_lan5_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.18
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # LAN 6 (ifIndex 19; eth5)
+  - platform: snmp
+    name: UDM LAN6 In Bytes
+    unique_id: udm_lan6_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.19
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN6 Out Bytes
+    unique_id: udm_lan6_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.19
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # LAN 7 (ifIndex 20; eth6)
+  - platform: snmp
+    name: UDM LAN7 In Bytes
+    unique_id: udm_lan7_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.20
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN7 Out Bytes
+    unique_id: udm_lan7_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.20
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # LAN 8 (ifIndex 21; eth7)
+  - platform: snmp
+    name: UDM LAN8 In Bytes
+    unique_id: udm_lan8_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.21
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN8 Out Bytes
+    unique_id: udm_lan8_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.21
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # IF-MIB operational state (1=up, 2=down). On this UDM Pro,
+  - platform: snmp
+    name: UDM SFP1 Operational Status
+    unique_id: udm_sfp1_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.3
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM WAN9 Operational Status
+    unique_id: udm_wan9_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.4
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM SFP2 Operational Status
+    unique_id: udm_sfp2_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.5
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN1 Operational Status
+    unique_id: udm_lan1_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.14
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN2 Operational Status
+    unique_id: udm_lan2_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.15
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN3 Operational Status
+    unique_id: udm_lan3_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.16
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN4 Operational Status
+    unique_id: udm_lan4_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.17
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN5 Operational Status
+    unique_id: udm_lan5_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.18
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN6 Operational Status
+    unique_id: udm_lan6_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.19
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN7 Operational Status
+    unique_id: udm_lan7_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.20
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: UDM LAN8 Operational Status
+    unique_id: udm_lan8_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.21
+    value_template: "{{ value | int(0) }}"
+
+  # Byte-counter derivatives. The total_increasing source state prevents
+  # counter resets from producing false multi-gigabit spikes.
+  - platform: derivative
+    name: UDM SFP1 In Bps
+    unique_id: udm_sfp1_in_bps
+    source: sensor.udm_sfp1_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM SFP1 Out Bps
+    unique_id: udm_sfp1_out_bps
+    source: sensor.udm_sfp1_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM SFP2 In Bps
+    unique_id: udm_sfp2_in_bps
+    source: sensor.udm_sfp2_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM SFP2 Out Bps
+    unique_id: udm_sfp2_out_bps
+    source: sensor.udm_sfp2_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM WAN9 In Bps
+    unique_id: udm_wan9_in_bps
+    source: sensor.udm_wan9_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM WAN9 Out Bps
+    unique_id: udm_wan9_out_bps
+    source: sensor.udm_wan9_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN1 In Bps
+    unique_id: udm_lan1_in_bps
+    source: sensor.udm_lan1_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN1 Out Bps
+    unique_id: udm_lan1_out_bps
+    source: sensor.udm_lan1_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN2 In Bps
+    unique_id: udm_lan2_in_bps
+    source: sensor.udm_lan2_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN2 Out Bps
+    unique_id: udm_lan2_out_bps
+    source: sensor.udm_lan2_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN3 In Bps
+    unique_id: udm_lan3_in_bps
+    source: sensor.udm_lan3_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN3 Out Bps
+    unique_id: udm_lan3_out_bps
+    source: sensor.udm_lan3_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN4 In Bps
+    unique_id: udm_lan4_in_bps
+    source: sensor.udm_lan4_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN4 Out Bps
+    unique_id: udm_lan4_out_bps
+    source: sensor.udm_lan4_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN5 In Bps
+    unique_id: udm_lan5_in_bps
+    source: sensor.udm_lan5_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN5 Out Bps
+    unique_id: udm_lan5_out_bps
+    source: sensor.udm_lan5_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN6 In Bps
+    unique_id: udm_lan6_in_bps
+    source: sensor.udm_lan6_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN6 Out Bps
+    unique_id: udm_lan6_out_bps
+    source: sensor.udm_lan6_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN7 In Bps
+    unique_id: udm_lan7_in_bps
+    source: sensor.udm_lan7_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN7 Out Bps
+    unique_id: udm_lan7_out_bps
+    source: sensor.udm_lan7_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN8 In Bps
+    unique_id: udm_lan8_in_bps
+    source: sensor.udm_lan8_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: UDM LAN8 Out Bps
+    unique_id: udm_lan8_out_bps
+    source: sensor.udm_lan8_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  # Rolling 24-hour WAN peaks.
+  - platform: statistics
+    name: WAN Download Peak 24h
+    unique_id: wan_download_peak_24h
+    entity_id: sensor.udm_wan_download_mbps
+    state_characteristic: value_max
+    max_age:
+      hours: 24
+    precision: 2
+
+  - platform: statistics
+    name: WAN Upload Peak 24h
+    unique_id: wan_upload_peak_24h
+    entity_id: sensor.udm_wan_upload_mbps
+    state_characteristic: value_max
+    max_age:
+      hours: 24
+    precision: 2
+
+template:
+  - sensor:
+      # SFP+ 1 is the proven WAN interface (ifIndex 3).
+      - name: UDM WAN Download Mbps
+        unique_id: udm_wan_download_mbps
+        unit_of_measurement: Mbit/s
+        device_class: data_rate
+        state_class: measurement
+        availability: "{{ has_value('sensor.udm_sfp1_in_bps') }}"
+        state: >
+          {{ (states('sensor.udm_sfp1_in_bps') | float(0) * 8 / 1000000) | round(2) }}
+
+      - name: UDM WAN Upload Mbps
+        unique_id: udm_wan_upload_mbps
+        unit_of_measurement: Mbit/s
+        device_class: data_rate
+        state_class: measurement
+        availability: "{{ has_value('sensor.udm_sfp1_out_bps') }}"
+        state: >
+          {{ (states('sensor.udm_sfp1_out_bps') | float(0) * 8 / 1000000) | round(2) }}
+
+# Raw counters and per-port derivatives are only needed for current display.
+# Excluding them prevents five-second samples from bloating the recorder DB.
+recorder:
+  exclude:
+    entity_globs:
+      - sensor.udm_*_bytes
+      - sensor.udm_lan*_in_bps
+      - sensor.udm_lan*_out_bps
+      - sensor.udm_sfp*_in_bps
+      - sensor.udm_sfp*_out_bps
+

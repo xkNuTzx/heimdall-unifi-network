@@ -1,0 +1,1443 @@
+# USW-24-PoE SNMP telemetry package for Home Assistant
+# Target: 192.168.X.X
+#
+# Required in /config/configuration.yaml:
+# homeassistant:
+#   packages: !include_dir_named packages
+#
+# Reuses /config/secrets.yaml:
+# udm_snmp_community: <your read-only SNMP community>
+#
+# The USW-24-PoE exposes its 24 RJ45 ports followed by its two SFP ports
+# through the standard IF-MIB interface table (ifIndex 1-26).
+
+sensor:
+  # Port 1 (ifIndex 1)
+  - platform: snmp
+    name: USW Port 1 Operational Status
+    unique_id: usw_port_1_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.1
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 1 In Bytes
+    unique_id: usw_port_1_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.1
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 1 Out Bytes
+    unique_id: usw_port_1_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.1
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 2 (ifIndex 2)
+  - platform: snmp
+    name: USW Port 2 Operational Status
+    unique_id: usw_port_2_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.2
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 2 In Bytes
+    unique_id: usw_port_2_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.2
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 2 Out Bytes
+    unique_id: usw_port_2_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.2
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 3 (ifIndex 3)
+  - platform: snmp
+    name: USW Port 3 Operational Status
+    unique_id: usw_port_3_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.3
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 3 In Bytes
+    unique_id: usw_port_3_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.3
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 3 Out Bytes
+    unique_id: usw_port_3_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.3
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 4 (ifIndex 4)
+  - platform: snmp
+    name: USW Port 4 Operational Status
+    unique_id: usw_port_4_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.4
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 4 In Bytes
+    unique_id: usw_port_4_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.4
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 4 Out Bytes
+    unique_id: usw_port_4_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.4
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 5 (ifIndex 5)
+  - platform: snmp
+    name: USW Port 5 Operational Status
+    unique_id: usw_port_5_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.5
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 5 In Bytes
+    unique_id: usw_port_5_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.5
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 5 Out Bytes
+    unique_id: usw_port_5_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.5
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 6 (ifIndex 6)
+  - platform: snmp
+    name: USW Port 6 Operational Status
+    unique_id: usw_port_6_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.6
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 6 In Bytes
+    unique_id: usw_port_6_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.6
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 6 Out Bytes
+    unique_id: usw_port_6_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.6
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 7 (ifIndex 7)
+  - platform: snmp
+    name: USW Port 7 Operational Status
+    unique_id: usw_port_7_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.7
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 7 In Bytes
+    unique_id: usw_port_7_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.7
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 7 Out Bytes
+    unique_id: usw_port_7_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.7
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 8 (ifIndex 8)
+  - platform: snmp
+    name: USW Port 8 Operational Status
+    unique_id: usw_port_8_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.8
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 8 In Bytes
+    unique_id: usw_port_8_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.8
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 8 Out Bytes
+    unique_id: usw_port_8_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.8
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 9 (ifIndex 9)
+  - platform: snmp
+    name: USW Port 9 Operational Status
+    unique_id: usw_port_9_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.9
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 9 In Bytes
+    unique_id: usw_port_9_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.9
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 9 Out Bytes
+    unique_id: usw_port_9_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.9
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 10 (ifIndex 10)
+  - platform: snmp
+    name: USW Port 10 Operational Status
+    unique_id: usw_port_10_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.10
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 10 In Bytes
+    unique_id: usw_port_10_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.10
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 10 Out Bytes
+    unique_id: usw_port_10_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.10
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 11 (ifIndex 11)
+  - platform: snmp
+    name: USW Port 11 Operational Status
+    unique_id: usw_port_11_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.11
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 11 In Bytes
+    unique_id: usw_port_11_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.11
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 11 Out Bytes
+    unique_id: usw_port_11_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.11
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 12 (ifIndex 12)
+  - platform: snmp
+    name: USW Port 12 Operational Status
+    unique_id: usw_port_12_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.12
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 12 In Bytes
+    unique_id: usw_port_12_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.12
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 12 Out Bytes
+    unique_id: usw_port_12_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.12
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 13 (ifIndex 13)
+  - platform: snmp
+    name: USW Port 13 Operational Status
+    unique_id: usw_port_13_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.13
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 13 In Bytes
+    unique_id: usw_port_13_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.13
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 13 Out Bytes
+    unique_id: usw_port_13_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.13
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 14 (ifIndex 14)
+  - platform: snmp
+    name: USW Port 14 Operational Status
+    unique_id: usw_port_14_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.14
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 14 In Bytes
+    unique_id: usw_port_14_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.14
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 14 Out Bytes
+    unique_id: usw_port_14_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.14
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 15 (ifIndex 15)
+  - platform: snmp
+    name: USW Port 15 Operational Status
+    unique_id: usw_port_15_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.15
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 15 In Bytes
+    unique_id: usw_port_15_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.15
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 15 Out Bytes
+    unique_id: usw_port_15_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.15
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 16 (ifIndex 16)
+  - platform: snmp
+    name: USW Port 16 Operational Status
+    unique_id: usw_port_16_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.16
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 16 In Bytes
+    unique_id: usw_port_16_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.16
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 16 Out Bytes
+    unique_id: usw_port_16_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.16
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 17 (ifIndex 17)
+  - platform: snmp
+    name: USW Port 17 Operational Status
+    unique_id: usw_port_17_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.17
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 17 In Bytes
+    unique_id: usw_port_17_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.17
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 17 Out Bytes
+    unique_id: usw_port_17_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.17
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 18 (ifIndex 18)
+  - platform: snmp
+    name: USW Port 18 Operational Status
+    unique_id: usw_port_18_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.18
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 18 In Bytes
+    unique_id: usw_port_18_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.18
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 18 Out Bytes
+    unique_id: usw_port_18_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.18
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 19 (ifIndex 19)
+  - platform: snmp
+    name: USW Port 19 Operational Status
+    unique_id: usw_port_19_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.19
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 19 In Bytes
+    unique_id: usw_port_19_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.19
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 19 Out Bytes
+    unique_id: usw_port_19_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.19
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 20 (ifIndex 20)
+  - platform: snmp
+    name: USW Port 20 Operational Status
+    unique_id: usw_port_20_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.20
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 20 In Bytes
+    unique_id: usw_port_20_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.20
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 20 Out Bytes
+    unique_id: usw_port_20_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.20
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 21 (ifIndex 21)
+  - platform: snmp
+    name: USW Port 21 Operational Status
+    unique_id: usw_port_21_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.21
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 21 In Bytes
+    unique_id: usw_port_21_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.21
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 21 Out Bytes
+    unique_id: usw_port_21_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.21
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 22 (ifIndex 22)
+  - platform: snmp
+    name: USW Port 22 Operational Status
+    unique_id: usw_port_22_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.22
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 22 In Bytes
+    unique_id: usw_port_22_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.22
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 22 Out Bytes
+    unique_id: usw_port_22_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.22
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 23 (ifIndex 23)
+  - platform: snmp
+    name: USW Port 23 Operational Status
+    unique_id: usw_port_23_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.23
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 23 In Bytes
+    unique_id: usw_port_23_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.23
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 23 Out Bytes
+    unique_id: usw_port_23_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.23
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Port 24 (ifIndex 24)
+  - platform: snmp
+    name: USW Port 24 Operational Status
+    unique_id: usw_port_24_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.24
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 24 In Bytes
+    unique_id: usw_port_24_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.24
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW Port 24 Out Bytes
+    unique_id: usw_port_24_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.24
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # SFP 1 (ifIndex 25)
+  - platform: snmp
+    name: USW SFP 1 Operational Status
+    unique_id: usw_sfp1_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.25
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW SFP 1 In Bytes
+    unique_id: usw_sfp1_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.25
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW SFP 1 Out Bytes
+    unique_id: usw_sfp1_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.25
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # SFP 2 (ifIndex 26)
+  - platform: snmp
+    name: USW SFP 2 Operational Status
+    unique_id: usw_sfp2_oper_status
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 15
+    baseoid: 1.3.6.1.2.1.2.2.1.8.26
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW SFP 2 In Bytes
+    unique_id: usw_sfp2_in_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.6.26
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  - platform: snmp
+    name: USW SFP 2 Out Bytes
+    unique_id: usw_sfp2_out_bytes
+    host: 192.168.X.X
+    community: !secret udm_snmp_community
+    version: 2c
+    scan_interval: 5
+    baseoid: 1.3.6.1.2.1.31.1.1.1.10.26
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    value_template: "{{ value | int(0) }}"
+
+  # Counter derivatives used by the dashboard for current throughput.
+  - platform: derivative
+    name: USW Port 1 In Bps
+    unique_id: usw_port_1_in_bps
+    source: sensor.usw_port_1_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 1 Out Bps
+    unique_id: usw_port_1_out_bps
+    source: sensor.usw_port_1_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 2 In Bps
+    unique_id: usw_port_2_in_bps
+    source: sensor.usw_port_2_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 2 Out Bps
+    unique_id: usw_port_2_out_bps
+    source: sensor.usw_port_2_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 3 In Bps
+    unique_id: usw_port_3_in_bps
+    source: sensor.usw_port_3_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 3 Out Bps
+    unique_id: usw_port_3_out_bps
+    source: sensor.usw_port_3_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 4 In Bps
+    unique_id: usw_port_4_in_bps
+    source: sensor.usw_port_4_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 4 Out Bps
+    unique_id: usw_port_4_out_bps
+    source: sensor.usw_port_4_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 5 In Bps
+    unique_id: usw_port_5_in_bps
+    source: sensor.usw_port_5_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 5 Out Bps
+    unique_id: usw_port_5_out_bps
+    source: sensor.usw_port_5_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 6 In Bps
+    unique_id: usw_port_6_in_bps
+    source: sensor.usw_port_6_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 6 Out Bps
+    unique_id: usw_port_6_out_bps
+    source: sensor.usw_port_6_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 7 In Bps
+    unique_id: usw_port_7_in_bps
+    source: sensor.usw_port_7_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 7 Out Bps
+    unique_id: usw_port_7_out_bps
+    source: sensor.usw_port_7_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 8 In Bps
+    unique_id: usw_port_8_in_bps
+    source: sensor.usw_port_8_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 8 Out Bps
+    unique_id: usw_port_8_out_bps
+    source: sensor.usw_port_8_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 9 In Bps
+    unique_id: usw_port_9_in_bps
+    source: sensor.usw_port_9_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 9 Out Bps
+    unique_id: usw_port_9_out_bps
+    source: sensor.usw_port_9_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 10 In Bps
+    unique_id: usw_port_10_in_bps
+    source: sensor.usw_port_10_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 10 Out Bps
+    unique_id: usw_port_10_out_bps
+    source: sensor.usw_port_10_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 11 In Bps
+    unique_id: usw_port_11_in_bps
+    source: sensor.usw_port_11_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 11 Out Bps
+    unique_id: usw_port_11_out_bps
+    source: sensor.usw_port_11_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 12 In Bps
+    unique_id: usw_port_12_in_bps
+    source: sensor.usw_port_12_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 12 Out Bps
+    unique_id: usw_port_12_out_bps
+    source: sensor.usw_port_12_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 13 In Bps
+    unique_id: usw_port_13_in_bps
+    source: sensor.usw_port_13_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 13 Out Bps
+    unique_id: usw_port_13_out_bps
+    source: sensor.usw_port_13_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 14 In Bps
+    unique_id: usw_port_14_in_bps
+    source: sensor.usw_port_14_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 14 Out Bps
+    unique_id: usw_port_14_out_bps
+    source: sensor.usw_port_14_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 15 In Bps
+    unique_id: usw_port_15_in_bps
+    source: sensor.usw_port_15_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 15 Out Bps
+    unique_id: usw_port_15_out_bps
+    source: sensor.usw_port_15_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 16 In Bps
+    unique_id: usw_port_16_in_bps
+    source: sensor.usw_port_16_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 16 Out Bps
+    unique_id: usw_port_16_out_bps
+    source: sensor.usw_port_16_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 17 In Bps
+    unique_id: usw_port_17_in_bps
+    source: sensor.usw_port_17_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 17 Out Bps
+    unique_id: usw_port_17_out_bps
+    source: sensor.usw_port_17_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 18 In Bps
+    unique_id: usw_port_18_in_bps
+    source: sensor.usw_port_18_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 18 Out Bps
+    unique_id: usw_port_18_out_bps
+    source: sensor.usw_port_18_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 19 In Bps
+    unique_id: usw_port_19_in_bps
+    source: sensor.usw_port_19_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 19 Out Bps
+    unique_id: usw_port_19_out_bps
+    source: sensor.usw_port_19_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 20 In Bps
+    unique_id: usw_port_20_in_bps
+    source: sensor.usw_port_20_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 20 Out Bps
+    unique_id: usw_port_20_out_bps
+    source: sensor.usw_port_20_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 21 In Bps
+    unique_id: usw_port_21_in_bps
+    source: sensor.usw_port_21_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 21 Out Bps
+    unique_id: usw_port_21_out_bps
+    source: sensor.usw_port_21_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 22 In Bps
+    unique_id: usw_port_22_in_bps
+    source: sensor.usw_port_22_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 22 Out Bps
+    unique_id: usw_port_22_out_bps
+    source: sensor.usw_port_22_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 23 In Bps
+    unique_id: usw_port_23_in_bps
+    source: sensor.usw_port_23_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 23 Out Bps
+    unique_id: usw_port_23_out_bps
+    source: sensor.usw_port_23_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 24 In Bps
+    unique_id: usw_port_24_in_bps
+    source: sensor.usw_port_24_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW Port 24 Out Bps
+    unique_id: usw_port_24_out_bps
+    source: sensor.usw_port_24_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW SFP 1 In Bps
+    unique_id: usw_sfp1_in_bps
+    source: sensor.usw_sfp_1_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW SFP 1 Out Bps
+    unique_id: usw_sfp1_out_bps
+    source: sensor.usw_sfp_1_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW SFP 2 In Bps
+    unique_id: usw_sfp2_in_bps
+    source: sensor.usw_sfp_2_in_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: derivative
+    name: USW SFP 2 Out Bps
+    unique_id: usw_sfp2_out_bps
+    source: sensor.usw_sfp_2_out_bytes
+    unit_time: s
+    round: 2
+    max_sub_interval: "00:00:10"
+
+  - platform: statistics
+    name: USW Uplink Download Peak 24h
+    unique_id: usw_uplink_download_peak_24h
+    entity_id: sensor.usw_uplink_download_mbps
+    state_characteristic: value_max
+    max_age:
+      hours: 24
+    precision: 2
+
+  - platform: statistics
+    name: USW Uplink Upload Peak 24h
+    unique_id: usw_uplink_upload_peak_24h
+    entity_id: sensor.usw_uplink_upload_mbps
+    state_characteristic: value_max
+    max_age:
+      hours: 24
+    precision: 2
+
+template:
+  - sensor:
+      - name: USW Uplink Download Mbps
+        unique_id: usw_uplink_download_mbps
+        unit_of_measurement: Mbit/s
+        device_class: data_rate
+        state_class: measurement
+        availability: "{{ has_value('sensor.usw_sfp_1_in_bps') }}"
+        state: >
+          {{ (states('sensor.usw_sfp_1_in_bps') | float(0) * 8 / 1000000) | round(2) }}
+
+      - name: USW Uplink Upload Mbps
+        unique_id: usw_uplink_upload_mbps
+        unit_of_measurement: Mbit/s
+        device_class: data_rate
+        state_class: measurement
+        availability: "{{ has_value('sensor.usw_sfp_1_out_bps') }}"
+        state: >
+          {{ (states('sensor.usw_sfp_1_out_bps') | float(0) * 8 / 1000000) | round(2) }}
+
+# Keep long-term history for operational status, resource sensors, uplink
+# throughput and 24-hour peaks. High-frequency raw counters stay out of
+# Recorder to prevent unnecessary database growth.
+recorder:
+  exclude:
+    entity_globs:
+      - sensor.usw_*_bytes
+      - sensor.usw_port_*_in_bps
+      - sensor.usw_port_*_out_bps
+      - sensor.usw_sfp*_in_bps
+      - sensor.usw_sfp*_out_bps
+
