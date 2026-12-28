@@ -50,7 +50,7 @@ The panels are based on the source equipment's layout. Port mappings and native 
 
 ## Validation
 
-The sharing bundle has passed dependency checks, template-expression syntax checks and a privacy scan. It has not been validated live against the recipient's hardware. Run Home Assistant's configuration check and verify a representative port before relying on the complete display. See [VALIDATION.md](VALIDATION.md).
+The sharing bundle has passed dependency checks, template-expression syntax checks and a privacy scan. It has not been validated live against the recipient's (your) hardware. Run Home Assistant's configuration check and verify a representative port before relying on the complete display. See [VALIDATION.md](VALIDATION.md).
 
 ## Reporting a problem
 
