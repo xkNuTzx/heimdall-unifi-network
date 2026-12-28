@@ -1,0 +1,238 @@
+type: grid
+columns: 6
+square: false
+cards:
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.dream_machine_pro_port_1_lan_link_speed
+        name: PORT 1
+        variables:
+          traffic_base: udm_lan1
+          status_entity: sensor.udm_lan1_operational_status
+        triggers_update:
+          - sensor.udm_lan1_in_bps
+          - sensor.udm_lan1_out_bps
+          - sensor.udm_lan1_operational_status
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.udm_lan1_in_bps
+        variables:
+          traffic_base: udm_lan1
+        triggers_update:
+          - sensor.udm_lan1_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.dream_machine_pro_port_3_link_speed
+        name: PORT 3
+        variables:
+          traffic_base: udm_lan3
+          status_entity: sensor.udm_lan3_operational_status
+        triggers_update:
+          - sensor.udm_lan3_in_bps
+          - sensor.udm_lan3_out_bps
+          - sensor.udm_lan3_operational_status
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.udm_lan3_in_bps
+        variables:
+          traffic_base: udm_lan3
+        triggers_update:
+          - sensor.udm_lan3_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.dream_machine_pro_port_5_link_speed
+        name: PORT 5
+        variables:
+          traffic_base: udm_lan5
+          status_entity: sensor.udm_lan5_operational_status
+        triggers_update:
+          - sensor.udm_lan5_in_bps
+          - sensor.udm_lan5_out_bps
+          - sensor.udm_lan5_operational_status
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.udm_lan5_in_bps
+        variables:
+          traffic_base: udm_lan5
+        triggers_update:
+          - sensor.udm_lan5_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.dream_machine_pro_port_7_link_speed
+        name: PORT 7
+        variables:
+          traffic_base: udm_lan7
+          status_entity: sensor.udm_lan7_operational_status
+        triggers_update:
+          - sensor.udm_lan7_in_bps
+          - sensor.udm_lan7_out_bps
+          - sensor.udm_lan7_operational_status
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.udm_lan7_in_bps
+        variables:
+          traffic_base: udm_lan7
+        triggers_update:
+          - sensor.udm_lan7_out_bps
+  - type: custom:button-card
+    color_type: blank-card
+    styles:
+      card:
+        - height: 137px
+        - background: transparent
+        - border: none
+        - box-shadow: none
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.dream_machine_pro_sfp_1_link_speed
+        name: SFP+ 1
+        icon: mdi:wan
+        variables:
+          traffic_base: udm_sfp1
+          status_entity: sensor.udm_sfp1_operational_status
+        triggers_update:
+          - sensor.udm_sfp1_in_bps
+          - sensor.udm_sfp1_out_bps
+          - sensor.udm_sfp1_operational_status
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.udm_sfp1_in_bps
+        variables:
+          traffic_base: udm_sfp1
+        triggers_update:
+          - sensor.udm_sfp1_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.dream_machine_pro_port_2_link_speed
+        name: PORT 2
+        variables:
+          traffic_base: udm_lan2
+          status_entity: sensor.udm_lan2_operational_status
+        triggers_update:
+          - sensor.udm_lan2_in_bps
+          - sensor.udm_lan2_out_bps
+          - sensor.udm_lan2_operational_status
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.udm_lan2_in_bps
+        variables:
+          traffic_base: udm_lan2
+        triggers_update:
+          - sensor.udm_lan2_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.dream_machine_pro_port_4_link_speed
+        name: PORT 4
+        variables:
+          traffic_base: udm_lan4
+          status_entity: sensor.udm_lan4_operational_status
+        triggers_update:
+          - sensor.udm_lan4_in_bps
+          - sensor.udm_lan4_out_bps
+          - sensor.udm_lan4_operational_status
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.udm_lan4_in_bps
+        variables:
+          traffic_base: udm_lan4
+        triggers_update:
+          - sensor.udm_lan4_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.dream_machine_pro_port_6_link_speed
+        name: PORT 6
+        variables:
+          traffic_base: udm_lan6
+          status_entity: sensor.udm_lan6_operational_status
+        triggers_update:
+          - sensor.udm_lan6_in_bps
+          - sensor.udm_lan6_out_bps
+          - sensor.udm_lan6_operational_status
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.udm_lan6_in_bps
+        variables:
+          traffic_base: udm_lan6
+        triggers_update:
+          - sensor.udm_lan6_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.dream_machine_pro_port_8_link_speed
+        name: PORT 8
+        variables:
+          traffic_base: udm_lan8
+          status_entity: sensor.udm_lan8_operational_status
+        triggers_update:
+          - sensor.udm_lan8_in_bps
+          - sensor.udm_lan8_out_bps
+          - sensor.udm_lan8_operational_status
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.udm_lan8_in_bps
+        variables:
+          traffic_base: udm_lan8
+        triggers_update:
+          - sensor.udm_lan8_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.dream_machine_pro_port_9_link_speed
+        name: WAN
+        icon: mdi:wan
+        variables:
+          traffic_base: udm_wan9
+          status_entity: sensor.udm_wan9_operational_status
+        triggers_update:
+          - sensor.udm_wan9_in_bps
+          - sensor.udm_wan9_out_bps
+          - sensor.udm_wan9_operational_status
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.udm_wan9_in_bps
+        variables:
+          traffic_base: udm_wan9
+        triggers_update:
+          - sensor.udm_wan9_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.dream_machine_pro_sfp_2_link_speed
+        name: SFP+ 2
+        variables:
+          traffic_base: udm_sfp2
+          status_entity: sensor.udm_sfp2_operational_status
+        triggers_update:
+          - sensor.udm_sfp2_in_bps
+          - sensor.udm_sfp2_out_bps
+          - sensor.udm_sfp2_operational_status
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.udm_sfp2_in_bps
+        variables:
+          traffic_base: udm_sfp2
+        triggers_update:
+          - sensor.udm_sfp2_out_bps
+grid_options:
+  columns: full
+  rows: auto
+

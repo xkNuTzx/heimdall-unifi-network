@@ -1,0 +1,221 @@
+type: grid
+column_span: 2
+cards:
+  - type: custom:button-card
+    template: heimdall_section_title
+    name: WAN // FABRIC STATUS
+    icon: mdi:swap-vertical-circle-outline
+    grid_options:
+      columns: full
+      rows: 1
+  - type: custom:button-card
+    template: heimdall_metric
+    entity: sensor.udm_wan_download_mbps
+    name: DOWNLOAD NOW
+    icon: mdi:download-network-outline
+    variables:
+      unit: ' Mbps'
+      decimals: 2
+      status: LIVE WAN RX
+    styles:
+      card:
+        - min-height: 88px
+    grid_options:
+      columns: 6
+      rows: auto
+  - type: custom:button-card
+    template: heimdall_metric
+    entity: sensor.udm_wan_upload_mbps
+    name: UPLOAD NOW
+    icon: mdi:upload-network-outline
+    variables:
+      unit: ' Mbps'
+      decimals: 2
+      status: LIVE WAN TX
+    styles:
+      card:
+        - min-height: 88px
+    grid_options:
+      columns: 6
+      rows: auto
+  - type: custom:button-card
+    template: heimdall_metric
+    entity: sensor.wan_download_peak_24h
+    name: PEAK DOWNLOAD
+    icon: mdi:chart-bell-curve-cumulative
+    variables:
+      unit: ' Mbps'
+      decimals: 2
+      status: ROLLING 24H MAX
+    styles:
+      card:
+        - min-height: 88px
+    grid_options:
+      columns: 6
+      rows: auto
+  - type: custom:button-card
+    template: heimdall_metric
+    entity: sensor.wan_upload_peak_24h
+    name: PEAK UPLOAD
+    icon: mdi:chart-bell-curve-cumulative
+    variables:
+      unit: ' Mbps'
+      decimals: 2
+      status: ROLLING 24H MAX
+    styles:
+      card:
+        - min-height: 88px
+    grid_options:
+      columns: 6
+      rows: auto
+  - type: custom:button-card
+    template: heimdall_metric
+    entity: sensor.dream_machine_pro_cloudflare_wan_latency
+    name: LATENCY // CLOUDFLARE
+    icon: mdi:cloud-outline
+    variables:
+      unit: ' ms'
+      decimals: 1
+      status: CURRENT PROBE
+    styles:
+      card:
+        - min-height: 88px
+      grid:
+        - grid-template-columns: 42px max-content
+        - justify-content: center
+        - column-gap: 8px
+      icon:
+        - justify-self: center
+      name:
+        - justify-self: center
+        - text-align: center
+      state:
+        - justify-self: center
+        - text-align: center
+      label:
+        - justify-self: center
+        - text-align: center
+    grid_options:
+      columns: 8
+      rows: auto
+  - type: custom:button-card
+    template: heimdall_metric
+    entity: sensor.dream_machine_pro_microsoft_wan_latency
+    name: LATENCY // MICROSOFT
+    icon: mdi:microsoft
+    variables:
+      unit: ' ms'
+      decimals: 1
+      status: CURRENT PROBE
+    styles:
+      card:
+        - min-height: 88px
+      grid:
+        - grid-template-columns: 42px max-content
+        - justify-content: center
+        - column-gap: 8px
+      icon:
+        - justify-self: center
+      name:
+        - justify-self: center
+        - text-align: center
+      state:
+        - justify-self: center
+        - text-align: center
+      label:
+        - justify-self: center
+        - text-align: center
+    grid_options:
+      columns: 8
+      rows: auto
+  - type: custom:button-card
+    template: heimdall_metric
+    entity: sensor.dream_machine_pro_google_wan_latency
+    name: LATENCY // GOOGLE
+    icon: mdi:google
+    variables:
+      unit: ' ms'
+      decimals: 1
+      status: CURRENT PROBE
+    styles:
+      card:
+        - min-height: 88px
+      grid:
+        - grid-template-columns: 42px max-content
+        - justify-content: center
+        - column-gap: 8px
+      icon:
+        - justify-self: center
+      name:
+        - justify-self: center
+        - text-align: center
+      state:
+        - justify-self: center
+        - text-align: center
+      label:
+        - justify-self: center
+        - text-align: center
+    grid_options:
+      columns: 8
+      rows: auto
+  - type: custom:button-card
+    template: heimdall_metric
+    entity: sensor.dream_machine_pro_cpu_utilisation_2
+    name: UDM CPU
+    icon: mdi:cpu-64-bit
+    variables:
+      unit: ' %'
+      decimals: 1
+      status: GATEWAY PROCESSOR
+    styles:
+      card:
+        - min-height: 88px
+    grid_options:
+      columns: 6
+      rows: auto
+  - type: custom:button-card
+    template: heimdall_metric
+    entity: sensor.dream_machine_pro_memory_utilisation_2
+    name: UDM MEMORY
+    icon: mdi:memory
+    variables:
+      unit: ' %'
+      decimals: 1
+      status: GATEWAY MEMORY
+    styles:
+      card:
+        - min-height: 88px
+    grid_options:
+      columns: 6
+      rows: auto
+  - type: custom:button-card
+    template: heimdall_metric
+    entity: sensor.usw_24_poe_cpu_utilisation
+    name: USW CPU
+    icon: mdi:cpu-64-bit
+    variables:
+      unit: ' %'
+      decimals: 1
+      status: SWITCH PROCESSOR
+    styles:
+      card:
+        - min-height: 88px
+    grid_options:
+      columns: 6
+      rows: auto
+  - type: custom:button-card
+    template: heimdall_metric
+    entity: sensor.usw_24_poe_memory_utilisation
+    name: USW MEMORY
+    icon: mdi:memory
+    variables:
+      unit: ' %'
+      decimals: 1
+      status: SWITCH MEMORY
+    styles:
+      card:
+        - min-height: 88px
+    grid_options:
+      columns: 6
+      rows: auto
+

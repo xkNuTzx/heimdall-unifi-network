@@ -1,0 +1,588 @@
+type: grid
+columns: 13
+square: false
+grid_options:
+  columns: full
+  rows: auto
+cards:
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_1_operational_status
+        name: PORT 1
+        variables:
+          traffic_base: usw_port_1
+          link_entity: sensor.usw_port_1_operational_status
+          speed_entity: sensor.usw_24_poe_port_1_link_speed
+          poe_entity: sensor.usw_24_poe_port_1_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_1_link_speed
+          - sensor.usw_port_1_in_bps
+          - sensor.usw_port_1_out_bps
+          - sensor.usw_24_poe_port_1_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_1_in_bps
+        variables:
+          traffic_base: usw_port_1
+        triggers_update:
+          - sensor.usw_port_1_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_3_operational_status
+        name: PORT 3
+        variables:
+          traffic_base: usw_port_3
+          link_entity: sensor.usw_port_3_operational_status
+          speed_entity: sensor.usw_24_poe_port_3_link_speed
+          poe_entity: sensor.usw_24_poe_port_3_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_3_link_speed
+          - sensor.usw_port_3_in_bps
+          - sensor.usw_port_3_out_bps
+          - sensor.usw_24_poe_port_3_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_3_in_bps
+        variables:
+          traffic_base: usw_port_3
+        triggers_update:
+          - sensor.usw_port_3_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_5_operational_status
+        name: PORT 5
+        variables:
+          traffic_base: usw_port_5
+          link_entity: sensor.usw_port_5_operational_status
+          speed_entity: sensor.usw_24_poe_port_5_link_speed
+          poe_entity: sensor.usw_24_poe_port_5_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_5_link_speed
+          - sensor.usw_port_5_in_bps
+          - sensor.usw_port_5_out_bps
+          - sensor.usw_24_poe_port_5_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_5_in_bps
+        variables:
+          traffic_base: usw_port_5
+        triggers_update:
+          - sensor.usw_port_5_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_7_operational_status
+        name: PORT 7
+        variables:
+          traffic_base: usw_port_7
+          link_entity: sensor.usw_port_7_operational_status
+          speed_entity: sensor.usw_24_poe_port_7_link_speed
+          poe_entity: sensor.usw_24_poe_port_7_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_7_link_speed
+          - sensor.usw_port_7_in_bps
+          - sensor.usw_port_7_out_bps
+          - sensor.usw_24_poe_port_7_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_7_in_bps
+        variables:
+          traffic_base: usw_port_7
+        triggers_update:
+          - sensor.usw_port_7_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_9_operational_status
+        name: PORT 9
+        variables:
+          traffic_base: usw_port_9
+          link_entity: sensor.usw_port_9_operational_status
+          speed_entity: sensor.usw_24_poe_port_9_link_speed
+          poe_entity: sensor.usw_24_poe_port_9_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_9_link_speed
+          - sensor.usw_port_9_in_bps
+          - sensor.usw_port_9_out_bps
+          - sensor.usw_24_poe_port_9_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_9_in_bps
+        variables:
+          traffic_base: usw_port_9
+        triggers_update:
+          - sensor.usw_port_9_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_11_operational_status
+        name: PORT 11
+        variables:
+          traffic_base: usw_port_11
+          link_entity: sensor.usw_port_11_operational_status
+          speed_entity: sensor.usw_24_poe_port_11_link_speed
+          poe_entity: sensor.usw_24_poe_port_11_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_11_link_speed
+          - sensor.usw_port_11_in_bps
+          - sensor.usw_port_11_out_bps
+          - sensor.usw_24_poe_port_11_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_11_in_bps
+        variables:
+          traffic_base: usw_port_11
+        triggers_update:
+          - sensor.usw_port_11_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_13_operational_status
+        name: PORT 13
+        variables:
+          traffic_base: usw_port_13
+          link_entity: sensor.usw_port_13_operational_status
+          speed_entity: sensor.usw_24_poe_port_13_link_speed
+          poe_entity: sensor.usw_24_poe_port_13_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_13_link_speed
+          - sensor.usw_port_13_in_bps
+          - sensor.usw_port_13_out_bps
+          - sensor.usw_24_poe_port_13_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_13_in_bps
+        variables:
+          traffic_base: usw_port_13
+        triggers_update:
+          - sensor.usw_port_13_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_15_operational_status
+        name: PORT 15
+        variables:
+          traffic_base: usw_port_15
+          link_entity: sensor.usw_port_15_operational_status
+          speed_entity: sensor.usw_24_poe_port_15_link_speed
+          poe_entity: sensor.usw_24_poe_port_15_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_15_link_speed
+          - sensor.usw_port_15_in_bps
+          - sensor.usw_port_15_out_bps
+          - sensor.usw_24_poe_port_15_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_15_in_bps
+        variables:
+          traffic_base: usw_port_15
+        triggers_update:
+          - sensor.usw_port_15_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_17_operational_status
+        name: PORT 17
+        variables:
+          traffic_base: usw_port_17
+          link_entity: sensor.usw_port_17_operational_status
+          speed_entity: sensor.usw_24_poe_port_17_link_speed
+        triggers_update:
+          - sensor.usw_24_poe_port_17_link_speed
+          - sensor.usw_port_17_in_bps
+          - sensor.usw_port_17_out_bps
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_17_in_bps
+        variables:
+          traffic_base: usw_port_17
+        triggers_update:
+          - sensor.usw_port_17_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_19_operational_status
+        name: PORT 19
+        variables:
+          traffic_base: usw_port_19
+          link_entity: sensor.usw_port_19_operational_status
+          speed_entity: sensor.usw_24_poe_port_19_link_speed
+        triggers_update:
+          - sensor.usw_24_poe_port_19_link_speed
+          - sensor.usw_port_19_in_bps
+          - sensor.usw_port_19_out_bps
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_19_in_bps
+        variables:
+          traffic_base: usw_port_19
+        triggers_update:
+          - sensor.usw_port_19_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_21_operational_status
+        name: PORT 21
+        variables:
+          traffic_base: usw_port_21
+          link_entity: sensor.usw_port_21_operational_status
+          speed_entity: sensor.usw_24_poe_port_21_link_speed
+        triggers_update:
+          - sensor.usw_24_poe_port_21_link_speed
+          - sensor.usw_port_21_in_bps
+          - sensor.usw_port_21_out_bps
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_21_in_bps
+        variables:
+          traffic_base: usw_port_21
+        triggers_update:
+          - sensor.usw_port_21_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_23_operational_status
+        name: PORT 23
+        variables:
+          traffic_base: usw_port_23
+          link_entity: sensor.usw_port_23_operational_status
+          speed_entity: sensor.usw_24_poe_port_23_link_speed
+        triggers_update:
+          - sensor.usw_24_poe_port_23_link_speed
+          - sensor.usw_port_23_in_bps
+          - sensor.usw_port_23_out_bps
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_23_in_bps
+        variables:
+          traffic_base: usw_port_23
+        triggers_update:
+          - sensor.usw_port_23_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_sfp_1_operational_status
+        name: SFP 1
+        variables:
+          traffic_base: usw_sfp_1
+          link_entity: sensor.usw_sfp_1_operational_status
+          speed_entity: sensor.usw_24_poe_sfp_1_link_speed
+        triggers_update:
+          - sensor.usw_24_poe_sfp_1_link_speed
+          - sensor.usw_sfp_1_in_bps
+          - sensor.usw_sfp_1_out_bps
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_sfp_1_in_bps
+        variables:
+          traffic_base: usw_sfp_1
+        triggers_update:
+          - sensor.usw_sfp_1_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_2_operational_status
+        name: PORT 2
+        variables:
+          traffic_base: usw_port_2
+          link_entity: sensor.usw_port_2_operational_status
+          speed_entity: sensor.usw_24_poe_port_2_link_speed
+          poe_entity: sensor.usw_24_poe_port_2_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_2_link_speed
+          - sensor.usw_port_2_in_bps
+          - sensor.usw_port_2_out_bps
+          - sensor.usw_24_poe_port_2_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_2_in_bps
+        variables:
+          traffic_base: usw_port_2
+        triggers_update:
+          - sensor.usw_port_2_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_4_operational_status
+        name: PORT 4
+        variables:
+          traffic_base: usw_port_4
+          link_entity: sensor.usw_port_4_operational_status
+          speed_entity: sensor.usw_24_poe_port_4_link_speed
+          poe_entity: sensor.usw_24_poe_port_4_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_4_link_speed
+          - sensor.usw_port_4_in_bps
+          - sensor.usw_port_4_out_bps
+          - sensor.usw_24_poe_port_4_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_4_in_bps
+        variables:
+          traffic_base: usw_port_4
+        triggers_update:
+          - sensor.usw_port_4_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_6_operational_status
+        name: PORT 6
+        variables:
+          traffic_base: usw_port_6
+          link_entity: sensor.usw_port_6_operational_status
+          speed_entity: sensor.usw_24_poe_port_6_link_speed
+          poe_entity: sensor.usw_24_poe_port_6_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_6_link_speed
+          - sensor.usw_port_6_in_bps
+          - sensor.usw_port_6_out_bps
+          - sensor.usw_24_poe_port_6_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_6_in_bps
+        variables:
+          traffic_base: usw_port_6
+        triggers_update:
+          - sensor.usw_port_6_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_8_operational_status
+        name: PORT 8
+        variables:
+          traffic_base: usw_port_8
+          link_entity: sensor.usw_port_8_operational_status
+          speed_entity: sensor.usw_24_poe_port_8_link_speed
+          poe_entity: sensor.usw_24_poe_port_8_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_8_link_speed
+          - sensor.usw_port_8_in_bps
+          - sensor.usw_port_8_out_bps
+          - sensor.usw_24_poe_port_8_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_8_in_bps
+        variables:
+          traffic_base: usw_port_8
+        triggers_update:
+          - sensor.usw_port_8_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_10_operational_status
+        name: PORT 10
+        variables:
+          traffic_base: usw_port_10
+          link_entity: sensor.usw_port_10_operational_status
+          speed_entity: sensor.usw_24_poe_port_10_link_speed
+          poe_entity: sensor.usw_24_poe_port_10_poe_power
+          
+        triggers_update:
+          - sensor.usw_24_poe_port_10_link_speed
+          - sensor.usw_port_10_in_bps
+          - sensor.usw_port_10_out_bps
+          - sensor.usw_24_poe_port_10_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_10_in_bps
+        variables:
+          traffic_base: usw_port_10
+        triggers_update:
+          - sensor.usw_port_10_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_12_operational_status
+        name: PORT 12
+        variables:
+          traffic_base: usw_port_12
+          link_entity: sensor.usw_port_12_operational_status
+          speed_entity: sensor.usw_24_poe_port_12_link_speed
+          poe_entity: sensor.usw_24_poe_port_12_poe_power
+          
+        triggers_update:
+          - sensor.usw_24_poe_port_12_link_speed
+          - sensor.usw_port_12_in_bps
+          - sensor.usw_port_12_out_bps
+          - sensor.usw_24_poe_port_12_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_12_in_bps
+        variables:
+          traffic_base: usw_port_12
+        triggers_update:
+          - sensor.usw_port_12_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_14_operational_status
+        name: PORT 14
+        variables:
+          traffic_base: usw_port_14
+          link_entity: sensor.usw_port_14_operational_status
+          speed_entity: sensor.usw_24_poe_port_14_link_speed
+          poe_entity: sensor.usw_24_poe_port_14_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_14_link_speed
+          - sensor.usw_port_14_in_bps
+          - sensor.usw_port_14_out_bps
+          - sensor.usw_24_poe_port_14_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_14_in_bps
+        variables:
+          traffic_base: usw_port_14
+        triggers_update:
+          - sensor.usw_port_14_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_16_operational_status
+        name: PORT 16
+        variables:
+          traffic_base: usw_port_16
+          link_entity: sensor.usw_port_16_operational_status
+          speed_entity: sensor.usw_24_poe_port_16_link_speed
+          poe_entity: sensor.usw_24_poe_port_16_poe_power
+        triggers_update:
+          - sensor.usw_24_poe_port_16_link_speed
+          - sensor.usw_port_16_in_bps
+          - sensor.usw_port_16_out_bps
+          - sensor.usw_24_poe_port_16_poe_power
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_16_in_bps
+        variables:
+          traffic_base: usw_port_16
+        triggers_update:
+          - sensor.usw_port_16_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_18_operational_status
+        name: PORT 18
+        variables:
+          traffic_base: usw_port_18
+          link_entity: sensor.usw_port_18_operational_status
+          speed_entity: sensor.usw_24_poe_port_18_link_speed
+        triggers_update:
+          - sensor.usw_24_poe_port_18_link_speed
+          - sensor.usw_port_18_in_bps
+          - sensor.usw_port_18_out_bps
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_18_in_bps
+        variables:
+          traffic_base: usw_port_18
+        triggers_update:
+          - sensor.usw_port_18_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_20_operational_status
+        name: PORT 20
+        variables:
+          traffic_base: usw_port_20
+          link_entity: sensor.usw_port_20_operational_status
+          speed_entity: sensor.usw_24_poe_port_20_link_speed
+        triggers_update:
+          - sensor.usw_24_poe_port_20_link_speed
+          - sensor.usw_port_20_in_bps
+          - sensor.usw_port_20_out_bps
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_20_in_bps
+        variables:
+          traffic_base: usw_port_20
+        triggers_update:
+          - sensor.usw_port_20_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_22_operational_status
+        name: PORT 22
+        variables:
+          traffic_base: usw_port_22
+          link_entity: sensor.usw_port_22_operational_status
+          speed_entity: sensor.usw_24_poe_port_22_link_speed
+        triggers_update:
+          - sensor.usw_24_poe_port_22_link_speed
+          - sensor.usw_port_22_in_bps
+          - sensor.usw_port_22_out_bps
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_22_in_bps
+        variables:
+          traffic_base: usw_port_22
+        triggers_update:
+          - sensor.usw_port_22_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_port_24_operational_status
+        name: PORT 24
+        variables:
+          traffic_base: usw_port_24
+          link_entity: sensor.usw_port_24_operational_status
+          speed_entity: sensor.usw_24_poe_port_24_link_speed
+        triggers_update:
+          - sensor.usw_24_poe_port_24_link_speed
+          - sensor.usw_port_24_in_bps
+          - sensor.usw_port_24_out_bps
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_port_24_in_bps
+        variables:
+          traffic_base: usw_port_24
+        triggers_update:
+          - sensor.usw_port_24_out_bps
+  - type: vertical-stack
+    cards:
+      - type: custom:button-card
+        template: udm_port_status
+        entity: sensor.usw_sfp_2_operational_status
+        name: SFP 2
+        variables:
+          traffic_base: usw_sfp_2
+          link_entity: sensor.usw_sfp_2_operational_status
+          speed_entity: sensor.usw_24_poe_sfp_2_link_speed
+        triggers_update:
+          - sensor.usw_24_poe_sfp_2_link_speed
+          - sensor.usw_sfp_2_in_bps
+          - sensor.usw_sfp_2_out_bps
+      - type: custom:button-card
+        template: udm_port_traffic_strip
+        entity: sensor.usw_sfp_2_in_bps
+        variables:
+          traffic_base: usw_sfp_2
+        triggers_update:
+          - sensor.usw_sfp_2_out_bps
+

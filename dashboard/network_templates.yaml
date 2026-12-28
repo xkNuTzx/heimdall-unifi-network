@@ -1,0 +1,392 @@
+# Network-only template definitions. Include beneath button_card_templates.
+heimdall_section_title:
+  section_mode: true
+  show_icon: true
+  show_name: true
+  show_state: false
+  show_label: false
+  tap_action:
+    action: none
+  styles:
+    card:
+      - min-height: 42px
+      - padding: 7px 5px 5px
+      - border-radius: 0
+      - background: transparent
+      - border: none
+      - border-bottom: 1px solid rgba(56, 232, 255, 0.18)
+      - box-shadow: none
+    grid:
+      - grid-template-areas: '"i n"'
+      - grid-template-columns: 26px 1fr
+      - column-gap: 8px
+    icon:
+      - width: 19px
+      - color: '#38e8ff'
+    name:
+      - justify-self: start
+      - color: '#a9d8e5'
+      - font-family: Roboto Mono, monospace
+      - font-size: 11px
+      - font-weight: 700
+      - letter-spacing: 0.16em
+heimdall_metric:
+  variables:
+    unit: ''
+    decimals: 0
+    status: LIVE TELEMETRY
+  section_mode: true
+  show_icon: true
+  show_name: true
+  show_state: true
+  show_label: true
+  tap_action:
+    action: more-info
+  hold_action:
+    action: none
+  state_display: |
+    [[[
+      const value = entity?.state;
+      if (value === undefined || value === 'unknown' || value === 'unavailable') {
+        return String(value ?? 'UNKNOWN').toUpperCase();
+      }
+      const numeric = Number(value);
+      if (Number.isFinite(numeric)) {
+        return `${numeric.toFixed(Number(variables.decimals ?? 0))}${variables.unit ?? ''}`;
+      }
+      return String(value).toUpperCase();
+    ]]]
+  label: |
+    [[[ return variables.status ?? 'LIVE TELEMETRY'; ]]]
+  styles:
+    card:
+      - min-height: 102px
+      - padding: 14px
+      - border-radius: 16px 4px 16px 4px
+      - background: >-
+          linear-gradient(145deg, rgba(9, 22, 31, 0.98), rgba(5, 13, 20,
+          0.98))
+      - border: 1px solid rgba(56, 232, 255, 0.18)
+      - box-shadow: >-
+          0 8px 22px rgba(0, 0, 0, 0.28), inset 0 0 18px rgba(56, 232, 255,
+          0.025)
+    grid:
+      - grid-template-areas: '"i n" "i s" "i l"'
+      - grid-template-columns: 48px 1fr
+      - grid-template-rows: min-content min-content min-content
+      - column-gap: 11px
+    icon:
+      - width: 31px
+      - color: '#38e8ff'
+      - filter: drop-shadow(0 0 6px rgba(56, 232, 255, 0.35))
+    name:
+      - justify-self: start
+      - color: '#8eacb8'
+      - font-family: Roboto Mono, monospace
+      - font-size: 10px
+      - font-weight: 600
+      - letter-spacing: 0.08em
+    state:
+      - justify-self: start
+      - color: '#f2fcff'
+      - font-family: Roboto Mono, monospace
+      - font-size: 22px
+      - font-weight: 700
+    label:
+      - justify-self: start
+      - color: '#486a78'
+      - font-family: Roboto Mono, monospace
+      - font-size: 8px
+      - letter-spacing: 0.12em
+udm_port_status:
+  variables:
+    traffic_base: ''
+    status_entity: ''
+    link_entity: ''
+    speed_entity: ''
+    poe_entity: ''
+    cabled: false
+  show_icon: true
+  show_name: true
+  show_state: false
+  show_label: false
+  icon: mdi:ethernet
+  tap_action:
+    action: more-info
+  hold_action:
+    action: none
+  custom_fields:
+    speed: |
+      [[[
+        const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+        const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+        const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+        const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+        const hasTraffic = rx > 0 || tx > 0 || (!telemetryAvailable && linked);
+        if (!hasTraffic) return '';
+        const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+        const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+          .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+        const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+        const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+        if (!Number.isFinite(speed)) return '';
+        let label = `${speed}M`;
+        if (speed >= 10000) label = `${(speed / 1000).toFixed(speed % 1000 === 0 ? 0 : 1)}G`;
+        else if (speed >= 1000) label = `${(speed / 1000).toFixed(speed % 1000 === 0 ? 0 : 1)}G`;
+        return `<span>${label}</span>`;
+      ]]]
+    link: |
+      [[[
+        const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+        const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+        const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+        const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+        const hasTraffic = rx > 0 || tx > 0 || (!telemetryAvailable && linked);
+        if (!hasTraffic) return '<span>○ OFF</span>';
+        const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+        const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+          .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+        const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+        const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+        if (!Number.isFinite(speed) || speed < 100) return '<span>◆ PATCHED</span>';
+        return '<span>● LIVE</span>';
+      ]]]
+    poe: |
+      [[[
+        if (!variables.poe_entity) return '';
+        const watts = Number(states[variables.poe_entity]?.state);
+        const label = Number.isFinite(watts) && watts > 0.05 ? `${watts.toFixed(1)}W` : 'PoE';
+        return `<span>⚡ ${label}</span>`;
+      ]]]
+  styles:
+    card:
+      - min-height: 84px
+      - height: 84px
+      - padding: 9px
+      - overflow: hidden
+      - position: relative
+      - border-radius: 14px 4px 14px 4px
+      - background: |
+          [[[
+            const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+            const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+            const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+            const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+            const hasTraffic = rx > 0 || tx > 0 || (!telemetryAvailable && linked);
+            const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+            const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+              .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+            const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+            const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+            if (!hasTraffic) return 'linear-gradient(145deg, rgba(15,27,34,.98), rgba(7,15,21,.98))';
+            if (!Number.isFinite(speed) || speed < 100) return 'linear-gradient(145deg, rgba(48,35,8,.98), rgba(20,18,10,.98))';
+            if (speed > 1000) return 'linear-gradient(145deg, rgba(6,38,58,.98), rgba(3,22,34,.98))';
+            if (speed === 100) return 'linear-gradient(145deg, rgba(82,72,0,.98), rgba(34,31,0,.98))';
+            if (speed === 1000) return 'linear-gradient(145deg, rgba(5,52,34,.98), rgba(3,24,24,.98))';
+            return 'linear-gradient(145deg, rgba(15,27,34,.98), rgba(7,15,21,.98))';
+          ]]]
+      - border: |
+          [[[
+            const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+            const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+            const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+            const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+            const hasTraffic = rx > 0 || tx > 0 || (!telemetryAvailable && linked);
+            const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+            const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+              .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+            const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+            const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+            if (!hasTraffic) return '1px solid rgba(56,232,255,.16)';
+            if (!Number.isFinite(speed) || speed < 100) return '1px solid rgba(255,191,71,.46)';
+            if (speed > 1000) return '1px solid rgba(56,232,255,.64)';
+            if (speed === 100) return '1px solid rgba(255,238,0,.82)';
+            if (speed === 1000) return '1px solid rgba(61,245,164,.64)';
+            return '1px solid rgba(56,232,255,.16)';
+          ]]]
+      - box-shadow: |
+          [[[
+            const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+            const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+            const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+            const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+            return rx > 0 || tx > 0 || (!telemetryAvailable && linked) ? 'inset 0 0 18px rgba(61,245,164,.07)' : 'none';
+          ]]]
+    grid:
+      - grid-template-areas: '"i" "n" "link"'
+      - grid-template-columns: 1fr
+      - grid-template-rows: 1fr min-content min-content
+      - align-items: center
+      - justify-items: center
+    icon:
+      - width: 30px
+      - color: |
+          [[[
+            const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+            const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+            const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+            const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+            const hasTraffic = rx > 0 || tx > 0 || (!telemetryAvailable && linked);
+            const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+            const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+              .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+            const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+            const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+            if (!hasTraffic) return '#6f8791';
+            if (!Number.isFinite(speed) || speed < 100) return '#ffbf47';
+            if (speed > 1000) return '#38e8ff';
+            if (speed === 100) return '#ffee00';
+            if (speed === 1000) return '#3df5a4';
+            return '#6f8791';
+          ]]]
+      - filter: |
+          [[[
+            const up = variables.link_entity
+              ? states[variables.link_entity]?.state === '1'
+              : Number(entity?.state) > 10;
+            return up ? 'drop-shadow(0 0 7px rgba(61,245,164,.55))' : 'none';
+          ]]]
+    name:
+      - width: 100%
+      - text-align: center
+      - color: '#dff7fb'
+      - font-family: Roboto Mono, monospace
+      - font-size: 11px
+      - font-weight: 800
+      - white-space: nowrap
+    custom_fields:
+      poe:
+        - position: absolute
+        - top: 6px
+        - left: 6px
+        - color: |
+            [[[
+              const watts = Number(states[variables.poe_entity]?.state);
+              return Number.isFinite(watts) && watts > 0.05 ? '#ffbf47' : '#5f8793';
+            ]]]
+        - background: rgba(255,191,71,.07)
+        - border: 1px solid rgba(255,191,71,.18)
+        - border-radius: 7px
+        - padding: 1px 4px
+        - font-family: Roboto Mono, monospace
+        - font-size: 8px
+        - font-weight: 800
+        - line-height: 14px
+      link:
+        - grid-area: link
+        - justify-self: center
+        - color: |
+            [[[
+              const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+              const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+              const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+              const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+              if (!(rx > 0 || tx > 0 || (!telemetryAvailable && linked))) return '#486a78';
+              const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+              const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+                .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+              const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+              const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+              return !Number.isFinite(speed) || speed < 100 ? '#ffbf47' : '#3df5a4';
+            ]]]
+        - font-family: Roboto Mono, monospace
+        - font-size: 7px
+        - font-weight: 700
+        - letter-spacing: 0.08em
+      speed:
+        - position: absolute
+        - top: 6px
+        - right: 6px
+        - color: |
+            [[[
+              const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+              const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+              const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+              const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+              if (!(rx > 0 || tx > 0 || (!telemetryAvailable && linked))) return '#6f8791';
+              const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+              const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+                .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+              const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+              const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+              if (speed > 1000) return '#38e8ff';
+              if (speed === 100) return '#ffee00';
+              if (speed < 1000) return '#ff9f1c';
+              return '#3df5a4';
+            ]]]
+        - background: rgba(56,232,255,.08)
+        - border: 1px solid rgba(56,232,255,.22)
+        - border-radius: 7px
+        - padding: 1px 4px
+        - font-family: Roboto Mono, monospace
+        - font-size: 9px
+        - font-weight: 800
+        - line-height: 14px
+udm_port_traffic_strip:
+  variables:
+    traffic_base: ''
+  show_icon: false
+  show_name: false
+  show_state: false
+  tap_action:
+    action: none
+  hold_action:
+    action: none
+  custom_fields:
+    tx: |
+      [[[
+        const raw = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+        const bits = Math.max(0, raw) * 8;
+        const fmt = (value) => {
+          if (value >= 1e9) return `${(value / 1e9).toFixed(2)} Gbps`;
+          if (value >= 1e6) return `${(value / 1e6).toFixed(1)} Mbps`;
+          if (value >= 1e3) return `${(value / 1e3).toFixed(0)} Kbps`;
+          return `${value.toFixed(0)} bps`;
+        };
+        return `<span style="opacity:${bits > 0 ? 1 : .38}">↑ TX ${fmt(bits)}</span>`;
+      ]]]
+    rx: |
+      [[[
+        const raw = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+        const bits = Math.max(0, raw) * 8;
+        const fmt = (value) => {
+          if (value >= 1e9) return `${(value / 1e9).toFixed(2)} Gbps`;
+          if (value >= 1e6) return `${(value / 1e6).toFixed(1)} Mbps`;
+          if (value >= 1e3) return `${(value / 1e3).toFixed(0)} Kbps`;
+          return `${value.toFixed(0)} bps`;
+        };
+        return `<span style="opacity:${bits > 0 ? 1 : .38}">↓ RX ${fmt(bits)}</span>`;
+      ]]]
+  styles:
+    card:
+      - min-height: 45px
+      - height: 45px
+      - padding: 5px 7px
+      - overflow: hidden
+      - border-radius: 9px 3px 9px 3px
+      - background: rgba(7,17,23,.96)
+      - border: 1px solid rgba(56,232,255,.12)
+    grid:
+      - grid-template-areas: '"tx" "rx"'
+      - grid-template-columns: 1fr
+      - grid-template-rows: 1fr 1fr
+      - align-items: center
+      - row-gap: 1px
+    custom_fields:
+      tx:
+        - grid-area: tx
+        - justify-self: start
+        - color: '#ffbf47'
+        - font-family: Roboto Mono, monospace
+        - font-size: 9px
+        - font-weight: 600
+        - white-space: nowrap
+      rx:
+        - grid-area: rx
+        - justify-self: start
+        - color: '#38e8ff'
+        - font-family: Roboto Mono, monospace
+        - font-size: 9px
+        - font-weight: 600
+        - white-space: nowrap
+
