@@ -48,6 +48,8 @@ Do not put dashboard YAML into packages. Do not put configuration examples or se
 
 ## 1. Prepare dependencies
 
+For explicit account setup, tool installation and file access, follow START-HERE.md sections 3, 4 and 9 first. For current Home Assistant releases, Tools is under Settings; older versions call it Developer Tools.
+
 1. Back up the relevant configuration and your existing dashboard.
 2. Install the built-in **UniFi Network** integration for your controller. This is configured through Home Assistant's integration setup, not through legacy YAML. Use its supported local account method; a cloud SSO login is not a substitute.
 3. Use a local account that exposes the required monitoring entities. Entity availability depends on firmware and permissions. The required speed, PoE, resource and latency entities are listed in ENTITY-MAPPING.csv.
@@ -70,17 +72,34 @@ No bar-card, ApexCharts, card-mod, history-graph or other custom frontend packag
 
 ## 2. Enable and verify SNMP
 
-On compatible adopted devices, enable SNMP in UniFi Network. Current Ubiquiti documentation places it under Settings > CyberSecure > Traffic Logging; older releases may use a different menu. This bundle is configured for v2c. Set your own read-only community and allow Home Assistant to reach each device's management address on UDP 161. Keep this access on trusted networks; do not forward UDP 161 from the internet.
+Follow [START-HERE.md section 3](START-HERE.md#3-connect-the-integration-then-configure-community) for the full community setup. It explains how to find the UniFi setting, choose/reuse the value, apply it, put the same value after -c, and store it in secrets.yaml. No prior understanding of COMMUNITY is required.
 
-Enabling controller SNMP settings is not proof that a particular gateway exposes these IF-MIB tables. Verify each target separately. If your gateway cannot return the OIDs, stop its installation path and use the switch-only subset; changing entity names cannot supply absent telemetry.
+### The value and the lookup name are different things
 
-In each monitoring package, replace **every** 192.168.X.X occurrence, including the header, with that device's management address. The two packages normally target different addresses. Then merge the example community entry into your existing secrets.yaml:
+| Item | Meaning |
+| --- | --- |
+| UniFi community field | The actual credential accepted by the target device |
+| COMMUNITY in snmpwalk commands | Placeholder to replace locally with that actual value |
+| udm_snmp_community | Home Assistant lookup name for the value in secrets.yaml |
+| !secret udm_snmp_community | Instruction to Home Assistant to read that lookup; not text sent literally as the community |
+
+Create or open secrets.yaml beside configuration.yaml. Merge this entry, replacing the quoted value locally:
 
 ```yaml
-udm_snmp_community: "YOUR_OWN_READ_ONLY_COMMUNITY"
+udm_snmp_community: "REPLACE_WITH_YOUR_UNIFI_SNMP_COMMUNITY"
 ```
 
-The switch package deliberately uses the same secret key. If the devices use different communities, add a separate usw_snmp_community entry and change every community reference in the switch package. Never send your actual secrets.yaml back to the person who shared this bundle, a public post or an AI service.
+The supplied monitoring files already use the following expression. Keep it unquoted:
+
+```yaml
+community: !secret udm_snmp_community
+```
+
+The two packages share that key. If your devices have different communities, add usw_snmp_community locally and change **every** SNMP community reference in usw_monitoring.yaml to !secret usw_snmp_community. Use the switch's actual community in switch queries.
+
+secrets.yaml is a plain-text local file; !secret separates credentials from shareable configuration but does not encrypt them. Keep it out of the repository and AI chat. Never replace the complete file with the example.
+
+In each monitoring package replace **every** 192.168.X.X host placeholder with the appropriate target management IP. Confirm the computer and Home Assistant can each query UDP 161. Verify gateway and switch responses independently. Enabling a controller setting is not proof that either device serves the required tables. Keep v2c on trusted networks.
 
 ### Confirm physical interface mappings
 
@@ -189,6 +208,8 @@ Home Assistant entity IDs are based on names/registry history; unique_id is not 
 - Keep the package-produced entity names unchanged for a fresh install unless you update every downstream reference.
 
 ## 6. Install the independent YAML dashboard
+
+[START-HERE.md section 9](START-HERE.md#9-place-files-merge-configuration-and-validate) gives the concrete file-copy, existing-key merge, resource, configuration-check and restart steps. Follow that sequence rather than replacing your whole configuration with the example.
 
 Copy the entire dashboard folder to /config/dashboard. Merge the following under your existing lovelace block:
 

@@ -2,7 +2,7 @@
 
 Home Assistant YAML for a WAN summary and physical port panels, shared from an existing UDM Pro and USW-24-PoE setup.
 
-**Start with [START-HERE.md](START-HERE.md).** It walks you through gathering your own interface mappings and Home Assistant entities before adapting the supplied files.
+**Start with [START-HERE.md](START-HERE.md).** It walks you through SNMP community setup, installing the tools, gathering interface/entity mappings, placing files and checking the result before use.
 
 ## Included
 

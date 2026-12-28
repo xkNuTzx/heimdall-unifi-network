@@ -53,3 +53,15 @@ Provide:
 
 Have me perform the local checks and report results at each dependency boundary. If something fails, troubleshoot that layer before generating more dashboard code. Do not refer me back to the person who shared the files for information that can be discovered from my own devices.
 
+Do not assume I know any setup procedure. For each action, state:
+- Which device/application/terminal it applies to.
+- Prerequisites, the exact menu or command, and where to save the result.
+- Which placeholders I must replace, which values must stay local, and a clear expected result.
+- What to do if the expected result or menu is absent.
+Proceed one verified dependency at a time; do not replace missing details with guesses.
+
+In particular, explain the SNMP community from first principles: it is a separate v2c credential configured in UniFi, not my login password or the Home Assistant lookup name. Guide me through choosing/reusing it, applying the UniFi setting, replacing COMMUNITY locally in -c commands, and placing the identical value in secrets.yaml under udm_snmp_community. Explain the separate switch-key option if communities differ. Never ask me to disclose either actual value.
+
+Confirm my Home Assistant installation type and real configuration folder before file instructions. Walk me through backup, file access, tool installation for my OS, creating result directories, enabling native entities, copying actual entity IDs, editing the mapping worksheet, creating the two runtime folders, merging existing YAML keys, registering button-card, checking configuration, restarting and rollback.
+
+Use START-HERE.md's explicit setup steps and USER-GUIDE.md's technical reference. If a UI label depends on version, use my version or a redacted screenshot to identify it. Do not claim an entity is guaranteed merely because its example name exists in this bundle.

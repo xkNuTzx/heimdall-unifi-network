@@ -26,3 +26,11 @@ These are dependency, text and JavaScript syntax checks. A YAML parser was unava
 Run Home Assistant's configuration check before restarting. Verify native entity IDs, permissions, SNMP responses, interface identity, direction and physical-link behavior on the recipient's own equipment. The dashboard has not been deployed or tested live here.
 
 Known inherited display limitations are documented in USER-GUIDE.md, including idle ports appearing OFF and unavailable traffic being treated as zero.
+
+## Installation clarity review — 28 December 2026
+
+Expanded the recipient workflow to cover community creation/reuse and matching values, secrets.yaml lookup names, computer-side tool installation, result directories, configuration-folder discovery, file access, native entity enabling, worksheet use, safe YAML merges, frontend resource registration, configuration checking and rollback. Added expected outcomes and failure actions.
+
+Clarified current Settings > Tools paths with older Developer Tools labels. Preserved the repository owner's README wording about the recipient's (your) hardware. Updated only documentation, the AI instructions, the blank local worksheet and comments/placeholder wording in secrets.example.yaml; all seven runtime YAML files are unchanged.
+
+The read-only SNMP commands were reviewed against the numeric OID families used by the supplied packages. Shell commands, menus and device behavior still require execution/verification in the recipient's own environment. No claim is made that every firmware exposes the same settings or metrics. This review does not substitute for a Home Assistant configuration check or physical port validation.

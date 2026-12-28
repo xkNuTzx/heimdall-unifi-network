@@ -6,6 +6,10 @@ Keep a private working copy. Do not add passwords, SNMP communities or tokens.
 | --- | --- |
 | Computer operating system / terminal | |
 | Home Assistant version | |
+| Home Assistant installation type (OS / Container) | |
+| Verified configuration directory / editor | |
+| Backup completed and recovery route known? | |
+| SNMP community configured and stored locally? (yes/no only; NO VALUE) | |
 | UniFi Network version | |
 | Gateway model / firmware | |
 | Switch model / firmware | |
