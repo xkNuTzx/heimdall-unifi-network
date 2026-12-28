@@ -34,3 +34,8 @@ Expanded the recipient workflow to cover community creation/reuse and matching v
 Clarified current Settings > Tools paths with older Developer Tools labels. Preserved the repository owner's README wording about the recipient's (your) hardware. Updated only documentation, the AI instructions, the blank local worksheet and comments/placeholder wording in secrets.example.yaml; all seven runtime YAML files are unchanged.
 
 The read-only SNMP commands were reviewed against the numeric OID families used by the supplied packages. Shell commands, menus and device behavior still require execution/verification in the recipient's own environment. No claim is made that every firmware exposes the same settings or metrics. This review does not substitute for a Home Assistant configuration check or physical port validation.
+
+
+## UI-managed installation simplification
+
+Removed the separate frontend dashboard-registration route from configuration.example.yaml and the installation guides. dashboard/network_dashboard.yaml is now a self-contained, paste-ready UI dashboard with the same four template definitions and three shared Network sections. The two monitoring packages and the four original component/template source files are unchanged. The mapping worksheet now includes the combined file in every native entity reference row. Configuration examples, instructions and AI prompt now describe only backend package loading and UI dashboard/resource editing.

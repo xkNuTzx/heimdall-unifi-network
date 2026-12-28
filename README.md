@@ -12,6 +12,12 @@ My current HEIMDALL dashboard was subsequently converted to a **JavaScript custo
 
 The JavaScript expressions embedded in the supplied button-card YAML are part of the original card configuration; they are not the later standalone HEIMDALL JavaScript dashboard.
 
+## Original YAML preview
+
+![Original YAML Network panels](network-preview.png)
+
+The original YAML view showing the shared WAN summary and UDM/USW port panels. The surrounding header and spacing are reference styling; the bundle contains the selected panels and their required templates. Layout depends on screen width. Values shown are from the source installation.
+
 ## Included
 
 - WAN download/upload rates and rolling 24-hour peaks.
@@ -32,7 +38,7 @@ The supplied YAML contains placeholders for device addresses and references a lo
 2. Follow [START-HERE.md](START-HERE.md).
 3. If using an AI assistant, provide the supplied files and [AI-SETUP-PROMPT.txt](AI-SETUP-PROMPT.txt).
 4. Collect the targeted SNMP tables and relevant native entities from your own devices.
-5. Adapt and validate the configuration before installing it.
+5. Adapt and validate the backend, then paste dashboard/network_dashboard.yaml into a new UI-managed dashboard's raw editor. No frontend dashboard registration in configuration.yaml is needed.
 
 See [USER-GUIDE.md](USER-GUIDE.md) for detailed file destinations, configuration merges, troubleshooting and rollback.
 
@@ -41,7 +47,7 @@ See [USER-GUIDE.md](USER-GUIDE.md) for detailed file destinations, configuration
 | Path | Purpose |
 | --- | --- |
 | packages/ | Backend SNMP, rate and statistics sensors |
-| dashboard/ | Three Network sections, four templates and standalone dashboard wrapper |
+| dashboard/ | Paste-ready UI dashboard plus original sections and four templates |
 | START-HERE.md | Recipient workflow and local SNMP checks |
 | AI-SETUP-PROMPT.txt | Copy-and-paste assistant instructions |
 | ENTITY-MAPPING.csv | Blank worksheet for mapping native entities |

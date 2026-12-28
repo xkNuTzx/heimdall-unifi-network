@@ -12,7 +12,7 @@ The supplied Network sections come from the owner's original YAML dashboard. The
 
 This is a standalone sharing bundle for the WAN summary, UDM port panel and USW port panel. It contains only four Network-related button-card templates, extracted from the supplied dashboard. It excludes other views, family details, cameras, Wi-Fi names and personal device inventories.
 
-The uploaded monitoring packages and three card sections are preserved. The bundle adds a YAML dashboard wrapper, the four template definitions, configuration examples and a complete native-entity mapping worksheet. The setup uses Home Assistant's UniFi Network integration, SNMP and custom:button-card. JavaScript expressions already present inside button-card YAML remain.
+The uploaded monitoring packages and three card sections are preserved. The bundle provides a self-contained UI dashboard YAML file, the four template definitions, configuration examples and a complete native-entity mapping worksheet. The setup uses Home Assistant's UniFi Network integration, SNMP and custom:button-card. JavaScript expressions already present inside button-card YAML remain.
 
 **Scope and compatibility:** the shared setup is a UDM Pro plus a USW-24-PoE with 24 copper ports and two SFP ports. Verify your interface mappings, entity IDs and firmware behavior before using the supplied configuration. Test that each device serves the required OIDs before loading its package.
 
@@ -35,18 +35,18 @@ For every visible port, record: device, physical port number/name, SNMP ifIndex,
 
 ## Bundle files and destinations
 
-| Bundle path | Copy to | Purpose |
+| Bundle path | Use / destination | Purpose |
 | --- | --- | --- |
-| packages/udm_monitoring.yaml | /config/packages/udm_monitoring.yaml | UDM SNMP, derivatives, WAN Mbit/s, rolling WAN peaks, recorder exclusions |
-| packages/usw_monitoring.yaml | /config/packages/usw_monitoring.yaml | USW SNMP, derivatives, uplink Mbit/s, rolling uplink peaks, recorder exclusions |
-| dashboard/network_dashboard.yaml | /config/dashboard/network_dashboard.yaml | Complete independent Network dashboard |
-| dashboard/network_templates.yaml | /config/dashboard/network_templates.yaml | Only the four templates used by the Network cards |
-| dashboard/wan.yaml | /config/dashboard/wan.yaml | WAN summary, latency, CPU and memory cards |
-| dashboard/udm_ports.yaml | /config/dashboard/udm_ports.yaml | UDM physical port grid |
-| dashboard/usw_ports.yaml | /config/dashboard/usw_ports.yaml | USW physical port grid |
-| configuration.example.yaml | Merge into configuration.yaml | Package loader and dashboard registration |
-| secrets.example.yaml | Merge into secrets.yaml | Dummy SNMP community entry |
-| ENTITY-MAPPING.csv | Keep locally as a worksheet | Every native entity used by the supplied sections |
+| packages/udm_monitoring.yaml | /config/packages/udm_monitoring.yaml | Gateway SNMP, rates and WAN peaks |
+| packages/usw_monitoring.yaml | /config/packages/usw_monitoring.yaml | Switch SNMP, rates and uplink peaks |
+| dashboard/network_dashboard.yaml | Paste contents into a new UI dashboard's raw editor | Complete shared Network view with four inlined templates |
+| dashboard/network_templates.yaml | Component source; merge beneath dashboard-root button_card_templates for selective reuse | Four required template definitions |
+| dashboard/wan.yaml | Component source for WAN cards | WAN summary, latency and resources |
+| dashboard/udm_ports.yaml | Component source for gateway cards | UDM port grid |
+| dashboard/usw_ports.yaml | Component source for switch cards | USW port grid |
+| configuration.example.yaml | Merge package-loader child into configuration.yaml if needed | Backend package loading only |
+| secrets.example.yaml | Merge a locally completed entry into secrets.yaml | SNMP credential lookup |
+| ENTITY-MAPPING.csv | Complete on your computer | Native entity mapping for source sections and combined UI file |
 
 Do not put dashboard YAML into packages. Do not put configuration examples or secrets examples inside a directory loaded by include_dir_named. Do not overwrite an existing configuration.yaml or secrets.yaml with an example.
 
@@ -60,17 +60,7 @@ For explicit account setup, tool installation and file access, follow START-HERE
 4. Install **button-card** through HACS, or download its released button-card.js from the official repository into /config/www/button-card.js. Do not copy repository source code in place of the built release.
 5. Register that file once as a JavaScript module resource. If already registered and loading, leave its registration alone.
 
-For a manually downloaded file and YAML-managed resources, merge this under your existing lovelace key, retaining all other resources and dashboards:
-
-```yaml
-lovelace:
-  resource_mode: yaml
-  resources:
-    - url: /local/button-card.js
-      type: module
-```
-
-If switching resource_mode from storage to yaml, migrate all existing resource registrations first. Otherwise keep resource_mode as storage and register the module in the dashboard Resources settings. For HACS, use the path HACS actually registered, commonly /hacsfiles/button-card/button-card.js. The filename and URL must match exactly; hyphens and underscores are different.
+Use the dashboard Resources UI to register /local/button-card.js as a JavaScript module, or reuse the actual module URL installed by HACS. The concrete steps are in START-HERE.md section 9.4. Keep existing registrations and avoid duplicates. No frontend registration block needs to be added to configuration.yaml for this route.
 
 No bar-card, ApexCharts, card-mod, history-graph or other custom frontend package is used by these three sections. Roboto Mono is a font preference with monospace fallback, not a required font download.
 
@@ -211,30 +201,19 @@ Home Assistant entity IDs are based on names/registry history; unique_id is not 
 - Names containing Bps in this bundle mean **bytes per second**, despite the lower-case bps in entity IDs.
 - Keep the package-produced entity names unchanged for a fresh install unless you update every downstream reference.
 
-## 6. Install the independent YAML dashboard
+## 6. Install through the dashboard UI
 
-[START-HERE.md section 9](START-HERE.md#9-place-files-merge-configuration-and-validate) gives the concrete file-copy, existing-key merge, resource, configuration-check and restart steps. Follow that sequence rather than replacing your whole configuration with the example.
+Follow [START-HERE.md section 9](START-HERE.md#9-install-the-backend-then-paste-the-dashboard-through-the-ui) for the exact steps.
 
-Copy the entire dashboard folder to /config/dashboard. Merge the following under your existing lovelace block:
+Only the two monitoring packages are copied into Home Assistant's packages folder. Register button-card through the dashboard Resources UI, then create a new dashboard from scratch and replace its default raw YAML with your adapted **dashboard/network_dashboard.yaml**.
 
-```yaml
-lovelace:
-  dashboards:
-    unifi-network:
-      mode: yaml
-      title: UniFi Network
-      icon: mdi:network
-      show_in_sidebar: true
-      filename: dashboard/network_dashboard.yaml
-```
+The combined file is self-contained: its four template definitions and three Network sections are inlined. It uses no file includes and needs no frontend dashboard registration in configuration.yaml. Home Assistant stores the dashboard internally.
 
-Preserve existing resources and dashboard entries. The registration key unifi-network contains a hyphen intentionally. Validate and restart after first registration.
+For selective reuse, network_templates.yaml contains the four definitions without an outer button_card_templates key. Merge them beneath that root key in an existing UI dashboard, then add the supplied Network view/cards without replacing your other views. Keep a backup before editing.
 
-The wrapper includes the templates as a dictionary under button_card_templates, and includes the three sections from the same directory. There are exactly four definitions: heimdall_section_title, heimdall_metric, udm_port_status and udm_port_traffic_strip. No other template definitions are needed.
+The separate section files remain component sources. When changing native entity IDs, update both the source section and the combined dashboard, or at least the combined file you actually paste. The mapping worksheet lists both.
 
-Do not paste an include directive into a storage-managed dashboard's raw editor expecting file expansion. For that alternative, copy the **contents** of network_templates.yaml under one dashboard-root button_card_templates key, then insert the card-section contents into the view. The supplied standalone YAML dashboard avoids that ambiguity.
-
-Refresh the YAML dashboard configuration after changing included files. If the frontend module changed, reload resources / refresh the browser as well. The 13-column switch grid is intentionally wide; reduce columns in usw_ports.yaml for smaller screens. That changes the physical-looking port arrangement, not telemetry.
+Save through the UI raw editor after later changes; editing a downloaded file alone will not update the live dashboard. The 13-column switch panel is intentionally wide and may need a different column count on small screens.
 
 ## 7. Validate before relying on the display
 
@@ -294,9 +273,9 @@ There are 111 SNMP sensors in the two packages (74 counters at five seconds and 
 
 ## Rollback and smaller installations
 
-To undo, remove only the unifi-network dashboard registration, move the two added packages outside the loaded packages directory, validate and restart. Restore backed-up configuration if necessary. Delete the added dashboard files only after removing their references. Do not delete shared package loaders, resources or secrets used by other dashboards.
+To undo, restore your backed-up UI dashboard raw YAML or remove only the new UI dashboard. Move the two added packages outside the loaded packages directory, restore your backend configuration changes if needed, check configuration and restart. Keep shared loaders/resources used elsewhere.
 
-For a smaller v1, keep one device package and its port section, remove the other section/include and remove WAN cards whose backend is absent. You can omit native-dependent summary cards and PoE badges without changing raw SNMP counters. Do not create dummy values to suppress missing-entity errors.
+For a smaller v1, keep one device package and its port section, remove the other section and remove WAN cards whose backend is absent. You can omit native-dependent summary cards and PoE badges without changing raw SNMP counters. Do not create dummy values to suppress missing-entity errors.
 
 ## Evolution path
 
@@ -319,7 +298,7 @@ Configuration references checked on 28 December 2026:
 - [Home Assistant Derivative](https://www.home-assistant.io/integrations/derivative/) — reset handling and rate calculation.
 - [Home Assistant Statistics](https://www.home-assistant.io/integrations/statistics/) — rolling maxima, buffer and history behavior.
 - [Home Assistant packages](https://www.home-assistant.io/docs/configuration/packages/) — backend file loading.
-- [Home Assistant dashboard configuration](https://www.home-assistant.io/dashboards/dashboards/) — YAML dashboard registration and resource loading.
+- [Home Assistant dashboard configuration](https://www.home-assistant.io/dashboards/dashboards/) — UI-managed dashboards and resource loading.
 - [button-card installation](https://custom-cards.github.io/button-card/stable/installation/) and [config templates](https://custom-cards.github.io/button-card/stable/advanced/config-templates/) — frontend dependency and template scope.
 - [Ubiquiti SNMP monitoring](https://help.ui.com/hc/en-us/articles/33502980942615-SNMP-Monitoring-in-UniFi-Network) — compatible devices and SNMP settings.
 

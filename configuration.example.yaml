@@ -1,21 +1,6 @@
-# Merge these keys with your existing /config/configuration.yaml.
-# Do not replace your complete configuration with this example.
+# Merge this backend package-loader entry into your existing configuration.yaml.
+# Keep all existing settings. If homeassistant already exists, add its packages child.
+# If packages is already loaded by another method, use that method instead.
+# The frontend is installed through the dashboard UI; no frontend entry goes here.
 homeassistant:
   packages: !include_dir_named packages
-
-# Registers the standalone YAML dashboard provided in this repository.
-# lovelace: is ACTIVE configuration below, not a commented example.
-# The later HEIMDALL JavaScript custom-card dashboard is not included.
-# If embedding these panels into an existing dashboard, follow USER-GUIDE.md
-# instead of registering a second standalone dashboard.
-lovelace:
-  dashboards:
-    unifi-network:
-      mode: yaml
-      title: UniFi Network
-      icon: mdi:network
-      show_in_sidebar: true
-      filename: dashboard/network_dashboard.yaml
-
-# Resource registration is explained in USER-GUIDE.md.
-

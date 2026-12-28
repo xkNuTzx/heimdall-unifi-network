@@ -16,8 +16,8 @@ This package shares an existing Home Assistant Network dashboard: gateway ports,
 | USER-GUIDE.md | Detailed installation, mapping, limitations, troubleshooting and rollback reference. |
 | ENTITY-MAPPING.csv | Match each source native entity to your own entity ID. |
 | packages/ | Two backend SNMP monitoring packages. |
-| dashboard/ | Three Network card sections, their four template definitions and an independent YAML dashboard wrapper. |
-| configuration.example.yaml | Merge example for package loading and dashboard registration. |
+| dashboard/ | Original component files plus a self-contained YAML file to paste into the dashboard UI. |
+| configuration.example.yaml | Backend package-loader example only. |
 | secrets.example.yaml | Dummy secret entry; enter your real community locally. |
 | VALIDATION.md | What was checked and what requires checking on your equipment. |
 
@@ -341,115 +341,89 @@ Before installing anything, require:
 - An explanation of unsupported metrics and exactly which cards are omitted, if any.
 - Preservation of the existing four templates and the documented v1 behavior.
 
-Use USER-GUIDE.md for file placement, package loading and dashboard registration. Merge into your existing configuration rather than replacing it. Enter your community in your own secrets.yaml. The two supplied packages share udm_snmp_community unless you deliberately change the switch reference to a separate secret.
+Use USER-GUIDE.md for backend file placement and the dashboard UI installation. Merge into your existing configuration rather than replacing it. Enter your community in your own secrets.yaml. The two supplied packages share udm_snmp_community unless you deliberately change the switch reference to a separate secret.
 
-## 9. Place files, merge configuration and validate
+## 9. Install the backend, then paste the dashboard through the UI
 
-### 9.1 Open your real Home Assistant configuration folder
+This follows the original UI-managed YAML approach. The backend sensors load from package files. The dashboard is saved through Home Assistant's own dashboard editor. Do not register a file-based dashboard in configuration.yaml.
 
-For **Home Assistant OS**, use an existing file editor. If you need one, open **Settings > Apps > Install app**, select **File editor**, install/start it and open its web interface. Older releases call Apps "Add-ons". Locate the directory containing configuration.yaml; File editor may call it /homeassistant while Home Assistant calls it /config.
+### 9.1 Open your real configuration folder
 
-For **Home Assistant Container**, edit the host directory mounted as /config in your existing container configuration. A folder on your laptop is not that mounted directory unless you have connected it through an established share/editor. If you cannot identify the mount, have your assistant resolve it from your own redacted deployment configuration first.
+For Home Assistant OS, use your existing file editor. If needed, open Settings > Apps > Install app, install/start File editor, and open it. Older versions call Apps "Add-ons". Find the folder already containing configuration.yaml; the editor may label it /homeassistant while Home Assistant calls it /config.
 
-Use a plain-text editor, not a word processor. Create directories with the editor/file manager's create-folder function. Use its upload function to transfer a file from the extracted working copy, or create a file with exactly the stated name and paste its entire contents. Save each file. Check that an editor has not added .txt to a .yaml filename.
+For Home Assistant Container, edit the host folder mounted as /config in the existing container configuration. If you cannot identify it, resolve that with your AI assistant using your redacted deployment details before continuing. Use a plain-text editor.
 
-### 9.2 Copy only the adapted runtime files
+### 9.2 Copy only the two monitoring packages
 
-| Source | Destination relative to your configuration folder |
-| --- | --- |
-| packages/udm_monitoring.yaml | packages/udm_monitoring.yaml |
-| packages/usw_monitoring.yaml | packages/usw_monitoring.yaml |
-| dashboard/network_dashboard.yaml | dashboard/network_dashboard.yaml |
-| dashboard/network_templates.yaml | dashboard/network_templates.yaml |
-| dashboard/udm_ports.yaml | dashboard/udm_ports.yaml |
-| dashboard/usw_ports.yaml | dashboard/usw_ports.yaml |
-| dashboard/wan.yaml | dashboard/wan.yaml |
+Create a packages folder beside configuration.yaml if it does not exist. Copy your adapted packages/udm_monitoring.yaml and packages/usw_monitoring.yaml into it. Keep existing files. Back up any existing files with these names before replacing them.
 
-Create packages and dashboard if absent; merge into existing folders rather than replacing them. Copy individual files, not the enclosing GitHub download folder. Keep the four dashboard includes beside network_dashboard.yaml. If files with these names already exist, back them up and resolve the overlap before overwriting them.
+Do not copy the dashboard folder into Home Assistant's filesystem. Keep it on your computer for editing and copying its contents into the dashboard UI.
 
-Keep documentation, example files, worksheets and SNMP output on your computer; they do not need to be copied into Home Assistant.
+Search both monitoring files for 192.168.X.X. Replace all UDM host placeholders with the gateway management IP and all USW host placeholders with the switch management IP. Set your actual community value in secrets.yaml as explained in section 3.
 
-Search both monitoring files for 192.168.X.X. Replace all occurrences in the UDM file with the gateway management address, and all in the USW file with the switch management address. The placeholder must not remain as a live host value.
+### 9.3 Load the backend packages
 
-### 9.3 Merge backend and dashboard registration
-
-Open your existing configuration.yaml. Find homeassistant and lovelace at the left margin. Add only missing child entries; do not create a second top-level key. Leave existing default_config, automations, themes and other settings intact.
-
-For a configuration with no existing homeassistant or lovelace sections, these are complete new blocks:
+If packages are not already loaded, merge this into configuration.yaml:
 
 ```yaml
 homeassistant:
   packages: !include_dir_named packages
-
-lovelace:
-  dashboards:
-    unifi-network:
-      mode: yaml
-      title: UniFi Network
-      icon: mdi:network
-      show_in_sidebar: true
-      filename: dashboard/network_dashboard.yaml
 ```
 
-If those sections already exist, this example shows how to **preserve** their existing children while adding the new ones. Use your own existing values; do not copy the illustrative existing-home entry:
+If homeassistant already exists, add packages underneath it with the same indentation as its other children; do not create a second homeassistant key. Keep default_config, automations, themes and unrelated settings intact.
 
-```yaml
-homeassistant:
-  name: Existing home
-  packages: !include_dir_named packages
+If packages already uses an include or an inline mapping, keep that method and have your assistant add the two files through it. Do not load the same package twice. Use spaces, not tabs. configuration.example.yaml now contains only the package-loader example.
 
-lovelace:
-  resource_mode: storage
-  dashboards:
-    unifi-network:
-      mode: yaml
-      title: UniFi Network
-      icon: mdi:network
-      show_in_sidebar: true
-      filename: dashboard/network_dashboard.yaml
-```
+### 9.4 Install button-card and register its resource through the UI
 
-If packages or dashboards are themselves loaded by an include, or packages is an inline mapping, keep that method and have the assistant show the merge in that included file/mapping. Do not replace an existing loader with the example. Use spaces, not tabs; indentation is meaningful. A line starting with # is a comment.
+If custom:button-card already works elsewhere, keep its existing module registration.
 
-Check secrets.yaml using section 3.3. The actual value belongs there, not in the shared monitoring files. Do not copy secrets.example.yaml over your complete secrets.yaml.
+Otherwise install button-card through an already configured HACS, or use this manual route:
 
-### 9.4 Install and register button-card
+1. Open [the official button-card releases](https://github.com/custom-cards/button-card/releases), expand the chosen stable release's Assets and download the built button-card.js asset. Do not use Source code (zip).
+2. Create www in your Home Assistant configuration folder if absent. Copy the asset to www/button-card.js, retaining that exact name.
+3. Register /local/button-card.js as a JavaScript module under Settings > Dashboards > three-dot menu > Resources > Add resource. Some versions require Advanced mode in your user profile to expose Resources.
+4. If you used HACS, use its actual resource URL instead and avoid a duplicate registration.
+5. If www is newly created, restart Home Assistant after the configuration check below before testing its URL.
 
-If custom:button-card already works in another dashboard, reuse its existing resource registration.
+Opening your own Home Assistant address followed by /local/button-card.js should return JavaScript, not a 404 page or login HTML. This test alone does not register the module. Do not add frontend resource lists to configuration.yaml for the installation described here. If your installation already manages resources differently and hides the Resources UI, resolve that existing setup before making changes rather than replacing it blindly.
 
-Otherwise either install button-card through an already configured HACS, or use this manual route without installing HACS:
+### 9.5 Check configuration and start the sensors
 
-1. Open [the official button-card releases](https://github.com/custom-cards/button-card/releases).
-2. Expand the chosen stable release's Assets and download the built **button-card.js** asset. Do not use Source code (zip).
-3. Create www inside your Home Assistant configuration folder if absent, then copy the asset to **www/button-card.js**. This is the Home Assistant folder, not a www folder beside the ZIP on your laptop.
-4. If www was newly created, restart Home Assistant after the configuration check below before testing its URL.
-5. Register **/local/button-card.js** as a **JavaScript module**. With storage-managed resources, go to **Settings > Dashboards > three-dot menu > Resources > Add resource**; some versions need Advanced mode in your user profile to show this. With YAML-managed resources, add the entry under the existing lovelace resources list as shown in USER-GUIDE.md. Do not switch resource modes or replace other resources just to add one module.
-6. For HACS use its actual registered URL instead; do not register the same module twice.
+Save the files. In Settings > Tools > YAML, use Check configuration under Check and restart. Older versions call Tools "Developer Tools". If it fails, fix the indicated file/line and recheck before restarting.
 
-Opening your own Home Assistant address followed by /local/button-card.js should return JavaScript, not a 404 page or login HTML. A successful URL alone does not register the module.
+After a successful check, restart Home Assistant itself using its restart option. A full host reboot is not required. Once it returns, inspect one counter and its derivative under Tools > States, allowing several polling intervals for rates. Confirm actual entity IDs before debugging the frontend.
 
-### 9.5 Check, restart and inspect the first port
+### 9.6 Create a new UI-managed dashboard and paste the complete YAML
 
-1. Save all files.
-2. Open **Settings > Tools > YAML**, then **Check configuration** under Check and restart. Older versions use Developer Tools > YAML. If you cannot find it, sign in as an administrator and check the current menu label for your installed version.
-3. If validation fails, do not restart. Fix the reported file/line and check again. Missing secrets, duplicate keys and indentation are common causes.
-4. After a successful check, use the Home Assistant restart option. Restart Home Assistant itself; a full host reboot is not required for these packages.
-5. After it comes back, inspect one raw counter and its derivative under **Tools > States**, giving it several five-second polls to produce a rate. Confirm the exact generated entity IDs before assuming the cards are wrong.
-6. Open **UniFi Network** from the sidebar. If absent, check the lovelace dashboard registration and restart result.
-7. Verify that one known connected port shows the correct source, negotiated speed and optional PoE value. Validate traffic while a transfer runs. Do not use an idle OFF label as proof of disconnection.
-8. Expand verification to the other ports and WAN, using the detailed guide's validation table. The backend configuration check does not validate all frontend templates or physical mappings.
+1. On your computer, finish adapting dashboard/network_dashboard.yaml to your own native entity IDs. It is a **self-contained copy-and-paste file**, with the four templates and the three shared Network sections already inlined.
+2. In Home Assistant open Settings > Dashboards > Add dashboard. Choose a new dashboard from scratch, name it UniFi Network and enable its sidebar entry. Create it. Menu wording can vary; avoid taking over or overwriting an existing generated dashboard.
+3. Open this new dashboard. Choose Edit dashboard (the pencil), then the editor's three-dot menu > Raw configuration editor.
+4. Select the default YAML in this **new empty dashboard only**. Replace it with the entire contents of your adapted dashboard/network_dashboard.yaml. Do not paste the surrounding Markdown code-fence markers.
+5. Save and exit the editor. The dashboard is stored by Home Assistant's UI; there is no dashboard filename registration to add to configuration.yaml.
+6. Reload the dashboard/browser if needed after resource changes.
 
-For later dashboard-file edits, open the dashboard menu and use its configuration **Refresh** action. For frontend module changes, reload dashboard resources and refresh the browser. They are different operations.
+The combined file includes button_card_templates at the dashboard root, before views. It contains no backend file-include tags. Do not paste the templates into configuration.yaml or into a single card.
 
-### 9.6 If installation fails
+The separate network_templates.yaml, wan.yaml, udm_ports.yaml and usw_ports.yaml are the original component sources for reference/selective reuse. If you change their entity mappings, make the matching changes in the combined file you actually paste. ENTITY-MAPPING.csv lists both locations.
 
-Read **Settings > System > Logs** for backend failures. Remove secrets from any excerpt before sharing it. For missing button-card/template errors, check the resource URL, type, dashboard-root template include and file placement.
+**If you deliberately use an existing UI-managed dashboard:** first back up its entire raw YAML. Merge the four definitions under its existing dashboard-root button_card_templates dictionary, then add the Network view from the combined file to its views list. Preserve all other views/templates. Do not replace the entire existing dashboard with the complete example.
 
-If Home Assistant still opens, restore the backed-up configuration blocks, move only these newly added packages out of the loaded packages folder, check configuration and restart. If it does not open, restore the backed-up files using the same editor/share/host file access you established before installation, or your normal backup recovery route. Do not remove a package loader or resource needed by other configurations.
+### 9.7 Validate the result
 
-### Success criteria
+Start with one known connected port. Verify its physical interface mapping, increasing byte counters during traffic, derived rate, negotiated speed and optional PoE. Then check the remaining ports and the WAN direction with controlled transfers.
 
-A controlled transfer changes the intended counters; derived WAN rates use B/s × 8 / 1,000,000; directions match upload/download; native speed/PoE mappings are real; the panel opens without missing-resource/template errors. Peaks describe samples collected since installation, up to 24 hours, and do not invent prior history.
+An idle port appearing OFF is a documented limitation of the original activity-based presentation; it does not prove the cable is absent. Backend configuration validation does not prove frontend template correctness or physical mappings.
+
+The 24-hour peaks reflect sampled observations since installation, up to a day. They do not backfill data that was never collected. For later card edits, edit the UI dashboard's raw YAML again; changing the copy on your computer does not update Home Assistant automatically.
+
+### 9.8 Rollback and migration from the earlier sharing example
+
+To undo the frontend, restore the backed-up raw dashboard YAML or remove only the new dashboard you created. To undo the backend, move only these new package files out of the loaded packages folder, restore the configuration changes if needed, check configuration and restart. Keep loaders/resources used by other dashboards.
+
+If you previously followed this repository's separate file-based dashboard example, back up the old dashboard and remove only its earlier unifi-network dashboard registration. Keep other pre-existing dashboard/resource settings. Then create the new UI-managed dashboard as above. Old copied frontend files can be archived once no configuration refers to them; the UI-managed route does not load them.
+
+For backend errors, check Settings > System > Logs. For missing button-card/template errors, check the resource URL/type and that the four definitions are at the dashboard root. Keep secrets out of shared excerpts.
 
 ## Completion checklist
 
