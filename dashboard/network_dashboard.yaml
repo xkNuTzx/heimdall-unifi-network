@@ -1,0 +1,23 @@
+title: UniFi Network
+button_card_templates: !include network_templates.yaml
+views:
+  - title: Network
+    path: network
+    type: sections
+    max_columns: 2
+    sections:
+      - !include wan.yaml
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: UDM Pro Ports
+            icon: mdi:router-network
+          - !include udm_ports.yaml
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: USW Ports
+            icon: mdi:network
+          - !include usw_ports.yaml
