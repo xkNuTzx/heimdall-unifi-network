@@ -1,23 +1,1458 @@
+# Paste the entire contents into a NEW UI-managed dashboard raw editor.
+# Adapt entity IDs first. No dashboard registration or file includes are needed.
 title: UniFi Network
-button_card_templates: !include network_templates.yaml
+button_card_templates:
+  heimdall_section_title:
+    section_mode: true
+    show_icon: true
+    show_name: true
+    show_state: false
+    show_label: false
+    tap_action:
+      action: none
+    styles:
+      card:
+        - min-height: 42px
+        - padding: 7px 5px 5px
+        - border-radius: 0
+        - background: transparent
+        - border: none
+        - border-bottom: 1px solid rgba(56, 232, 255, 0.18)
+        - box-shadow: none
+      grid:
+        - grid-template-areas: '"i n"'
+        - grid-template-columns: 26px 1fr
+        - column-gap: 8px
+      icon:
+        - width: 19px
+        - color: '#38e8ff'
+      name:
+        - justify-self: start
+        - color: '#a9d8e5'
+        - font-family: Roboto Mono, monospace
+        - font-size: 11px
+        - font-weight: 700
+        - letter-spacing: 0.16em
+  heimdall_metric:
+    variables:
+      unit: ''
+      decimals: 0
+      status: LIVE TELEMETRY
+    section_mode: true
+    show_icon: true
+    show_name: true
+    show_state: true
+    show_label: true
+    tap_action:
+      action: more-info
+    hold_action:
+      action: none
+    state_display: |
+      [[[
+        const value = entity?.state;
+        if (value === undefined || value === 'unknown' || value === 'unavailable') {
+          return String(value ?? 'UNKNOWN').toUpperCase();
+        }
+        const numeric = Number(value);
+        if (Number.isFinite(numeric)) {
+          return `${numeric.toFixed(Number(variables.decimals ?? 0))}${variables.unit ?? ''}`;
+        }
+        return String(value).toUpperCase();
+      ]]]
+    label: |
+      [[[ return variables.status ?? 'LIVE TELEMETRY'; ]]]
+    styles:
+      card:
+        - min-height: 102px
+        - padding: 14px
+        - border-radius: 16px 4px 16px 4px
+        - background: >-
+            linear-gradient(145deg, rgba(9, 22, 31, 0.98), rgba(5, 13, 20,
+            0.98))
+        - border: 1px solid rgba(56, 232, 255, 0.18)
+        - box-shadow: >-
+            0 8px 22px rgba(0, 0, 0, 0.28), inset 0 0 18px rgba(56, 232, 255,
+            0.025)
+      grid:
+        - grid-template-areas: '"i n" "i s" "i l"'
+        - grid-template-columns: 48px 1fr
+        - grid-template-rows: min-content min-content min-content
+        - column-gap: 11px
+      icon:
+        - width: 31px
+        - color: '#38e8ff'
+        - filter: drop-shadow(0 0 6px rgba(56, 232, 255, 0.35))
+      name:
+        - justify-self: start
+        - color: '#8eacb8'
+        - font-family: Roboto Mono, monospace
+        - font-size: 10px
+        - font-weight: 600
+        - letter-spacing: 0.08em
+      state:
+        - justify-self: start
+        - color: '#f2fcff'
+        - font-family: Roboto Mono, monospace
+        - font-size: 22px
+        - font-weight: 700
+      label:
+        - justify-self: start
+        - color: '#486a78'
+        - font-family: Roboto Mono, monospace
+        - font-size: 8px
+        - letter-spacing: 0.12em
+  udm_port_status:
+    variables:
+      traffic_base: ''
+      status_entity: ''
+      link_entity: ''
+      speed_entity: ''
+      poe_entity: ''
+      cabled: false
+    show_icon: true
+    show_name: true
+    show_state: false
+    show_label: false
+    icon: mdi:ethernet
+    tap_action:
+      action: more-info
+    hold_action:
+      action: none
+    custom_fields:
+      speed: |
+        [[[
+          const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+          const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+          const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+          const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+          const hasTraffic = rx > 0 || tx > 0 || (!telemetryAvailable && linked);
+          if (!hasTraffic) return '';
+          const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+          const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+            .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+          const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+          const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+          if (!Number.isFinite(speed)) return '';
+          let label = `${speed}M`;
+          if (speed >= 10000) label = `${(speed / 1000).toFixed(speed % 1000 === 0 ? 0 : 1)}G`;
+          else if (speed >= 1000) label = `${(speed / 1000).toFixed(speed % 1000 === 0 ? 0 : 1)}G`;
+          return `<span>${label}</span>`;
+        ]]]
+      link: |
+        [[[
+          const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+          const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+          const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+          const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+          const hasTraffic = rx > 0 || tx > 0 || (!telemetryAvailable && linked);
+          if (!hasTraffic) return '<span>○ OFF</span>';
+          const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+          const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+            .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+          const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+          const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+          if (!Number.isFinite(speed) || speed < 100) return '<span>◆ PATCHED</span>';
+          return '<span>● LIVE</span>';
+        ]]]
+      poe: |
+        [[[
+          if (!variables.poe_entity) return '';
+          const watts = Number(states[variables.poe_entity]?.state);
+          const label = Number.isFinite(watts) && watts > 0.05 ? `${watts.toFixed(1)}W` : 'PoE';
+          return `<span>⚡ ${label}</span>`;
+        ]]]
+    styles:
+      card:
+        - min-height: 84px
+        - height: 84px
+        - padding: 9px
+        - overflow: hidden
+        - position: relative
+        - border-radius: 14px 4px 14px 4px
+        - background: |
+            [[[
+              const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+              const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+              const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+              const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+              const hasTraffic = rx > 0 || tx > 0 || (!telemetryAvailable && linked);
+              const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+              const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+                .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+              const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+              const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+              if (!hasTraffic) return 'linear-gradient(145deg, rgba(15,27,34,.98), rgba(7,15,21,.98))';
+              if (!Number.isFinite(speed) || speed < 100) return 'linear-gradient(145deg, rgba(48,35,8,.98), rgba(20,18,10,.98))';
+              if (speed > 1000) return 'linear-gradient(145deg, rgba(6,38,58,.98), rgba(3,22,34,.98))';
+              if (speed === 100) return 'linear-gradient(145deg, rgba(82,72,0,.98), rgba(34,31,0,.98))';
+              if (speed === 1000) return 'linear-gradient(145deg, rgba(5,52,34,.98), rgba(3,24,24,.98))';
+              return 'linear-gradient(145deg, rgba(15,27,34,.98), rgba(7,15,21,.98))';
+            ]]]
+        - border: |
+            [[[
+              const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+              const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+              const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+              const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+              const hasTraffic = rx > 0 || tx > 0 || (!telemetryAvailable && linked);
+              const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+              const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+                .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+              const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+              const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+              if (!hasTraffic) return '1px solid rgba(56,232,255,.16)';
+              if (!Number.isFinite(speed) || speed < 100) return '1px solid rgba(255,191,71,.46)';
+              if (speed > 1000) return '1px solid rgba(56,232,255,.64)';
+              if (speed === 100) return '1px solid rgba(255,238,0,.82)';
+              if (speed === 1000) return '1px solid rgba(61,245,164,.64)';
+              return '1px solid rgba(56,232,255,.16)';
+            ]]]
+        - box-shadow: |
+            [[[
+              const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+              const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+              const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+              const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+              return rx > 0 || tx > 0 || (!telemetryAvailable && linked) ? 'inset 0 0 18px rgba(61,245,164,.07)' : 'none';
+            ]]]
+      grid:
+        - grid-template-areas: '"i" "n" "link"'
+        - grid-template-columns: 1fr
+        - grid-template-rows: 1fr min-content min-content
+        - align-items: center
+        - justify-items: center
+      icon:
+        - width: 30px
+        - color: |
+            [[[
+              const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+              const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+              const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+              const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+              const hasTraffic = rx > 0 || tx > 0 || (!telemetryAvailable && linked);
+              const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+              const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+                .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+              const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+              const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+              if (!hasTraffic) return '#6f8791';
+              if (!Number.isFinite(speed) || speed < 100) return '#ffbf47';
+              if (speed > 1000) return '#38e8ff';
+              if (speed === 100) return '#ffee00';
+              if (speed === 1000) return '#3df5a4';
+              return '#6f8791';
+            ]]]
+        - filter: |
+            [[[
+              const up = variables.link_entity
+                ? states[variables.link_entity]?.state === '1'
+                : Number(entity?.state) > 10;
+              return up ? 'drop-shadow(0 0 7px rgba(61,245,164,.55))' : 'none';
+            ]]]
+      name:
+        - width: 100%
+        - text-align: center
+        - color: '#dff7fb'
+        - font-family: Roboto Mono, monospace
+        - font-size: 11px
+        - font-weight: 800
+        - white-space: nowrap
+      custom_fields:
+        poe:
+          - position: absolute
+          - top: 6px
+          - left: 6px
+          - color: |
+              [[[
+                const watts = Number(states[variables.poe_entity]?.state);
+                return Number.isFinite(watts) && watts > 0.05 ? '#ffbf47' : '#5f8793';
+              ]]]
+          - background: rgba(255,191,71,.07)
+          - border: 1px solid rgba(255,191,71,.18)
+          - border-radius: 7px
+          - padding: 1px 4px
+          - font-family: Roboto Mono, monospace
+          - font-size: 8px
+          - font-weight: 800
+          - line-height: 14px
+        link:
+          - grid-area: link
+          - justify-self: center
+          - color: |
+              [[[
+                const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+                const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+                const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+                const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+                if (!(rx > 0 || tx > 0 || (!telemetryAvailable && linked))) return '#486a78';
+                const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+                const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+                  .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+                const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+                const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+                return !Number.isFinite(speed) || speed < 100 ? '#ffbf47' : '#3df5a4';
+              ]]]
+          - font-family: Roboto Mono, monospace
+          - font-size: 7px
+          - font-weight: 700
+          - letter-spacing: 0.08em
+        speed:
+          - position: absolute
+          - top: 6px
+          - right: 6px
+          - color: |
+              [[[
+                const rx = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+                const tx = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+                const telemetryAvailable = Number.isFinite(rx) || Number.isFinite(tx);
+                const linked = ['1', 'on', 'up', 'connected'].includes(String(states[variables.link_entity]?.state ?? '').toLowerCase());
+                if (!(rx > 0 || tx > 0 || (!telemetryAvailable && linked))) return '#6f8791';
+                const speedSource = variables.speed_entity ? states[variables.speed_entity] : entity;
+                const rawSpeed = [speedSource?.state, speedSource?.attributes?.link_speed, speedSource?.attributes?.speed, speedSource?.attributes?.speed_mbps]
+                  .map(value => Number.parseFloat(value)).find(value => Number.isFinite(value) && value > 0);
+                const unit = String(speedSource?.attributes?.unit_of_measurement ?? '').toLowerCase();
+                const speed = rawSpeed * (unit.includes('gbit') || unit.includes('gbps') ? 1000 : 1);
+                if (speed > 1000) return '#38e8ff';
+                if (speed === 100) return '#ffee00';
+                if (speed < 1000) return '#ff9f1c';
+                return '#3df5a4';
+              ]]]
+          - background: rgba(56,232,255,.08)
+          - border: 1px solid rgba(56,232,255,.22)
+          - border-radius: 7px
+          - padding: 1px 4px
+          - font-family: Roboto Mono, monospace
+          - font-size: 9px
+          - font-weight: 800
+          - line-height: 14px
+  udm_port_traffic_strip:
+    variables:
+      traffic_base: ''
+    show_icon: false
+    show_name: false
+    show_state: false
+    tap_action:
+      action: none
+    hold_action:
+      action: none
+    custom_fields:
+      tx: |
+        [[[
+          const raw = Number(states[`sensor.${variables.traffic_base}_out_bps`]?.state ?? 0);
+          const bits = Math.max(0, raw) * 8;
+          const fmt = (value) => {
+            if (value >= 1e9) return `${(value / 1e9).toFixed(2)} Gbps`;
+            if (value >= 1e6) return `${(value / 1e6).toFixed(1)} Mbps`;
+            if (value >= 1e3) return `${(value / 1e3).toFixed(0)} Kbps`;
+            return `${value.toFixed(0)} bps`;
+          };
+          return `<span style="opacity:${bits > 0 ? 1 : .38}">↑ TX ${fmt(bits)}</span>`;
+        ]]]
+      rx: |
+        [[[
+          const raw = Number(states[`sensor.${variables.traffic_base}_in_bps`]?.state ?? 0);
+          const bits = Math.max(0, raw) * 8;
+          const fmt = (value) => {
+            if (value >= 1e9) return `${(value / 1e9).toFixed(2)} Gbps`;
+            if (value >= 1e6) return `${(value / 1e6).toFixed(1)} Mbps`;
+            if (value >= 1e3) return `${(value / 1e3).toFixed(0)} Kbps`;
+            return `${value.toFixed(0)} bps`;
+          };
+          return `<span style="opacity:${bits > 0 ? 1 : .38}">↓ RX ${fmt(bits)}</span>`;
+        ]]]
+    styles:
+      card:
+        - min-height: 45px
+        - height: 45px
+        - padding: 5px 7px
+        - overflow: hidden
+        - border-radius: 9px 3px 9px 3px
+        - background: rgba(7,17,23,.96)
+        - border: 1px solid rgba(56,232,255,.12)
+      grid:
+        - grid-template-areas: '"tx" "rx"'
+        - grid-template-columns: 1fr
+        - grid-template-rows: 1fr 1fr
+        - align-items: center
+        - row-gap: 1px
+      custom_fields:
+        tx:
+          - grid-area: tx
+          - justify-self: start
+          - color: '#ffbf47'
+          - font-family: Roboto Mono, monospace
+          - font-size: 9px
+          - font-weight: 600
+          - white-space: nowrap
+        rx:
+          - grid-area: rx
+          - justify-self: start
+          - color: '#38e8ff'
+          - font-family: Roboto Mono, monospace
+          - font-size: 9px
+          - font-weight: 600
+          - white-space: nowrap
 views:
   - title: Network
     path: network
     type: sections
     max_columns: 2
     sections:
-      - !include wan.yaml
       - type: grid
         column_span: 2
         cards:
-          - type: heading
-            heading: UDM Pro Ports
+          - type: custom:button-card
+            template: heimdall_section_title
+            name: WAN // FABRIC STATUS
+            icon: mdi:swap-vertical-circle-outline
+            grid_options:
+              columns: full
+              rows: 1
+          - type: custom:button-card
+            template: heimdall_metric
+            entity: sensor.udm_wan_download_mbps
+            name: DOWNLOAD NOW
+            icon: mdi:download-network-outline
+            variables:
+              unit: ' Mbps'
+              decimals: 2
+              status: LIVE WAN RX
+            styles:
+              card:
+                - min-height: 88px
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:button-card
+            template: heimdall_metric
+            entity: sensor.udm_wan_upload_mbps
+            name: UPLOAD NOW
+            icon: mdi:upload-network-outline
+            variables:
+              unit: ' Mbps'
+              decimals: 2
+              status: LIVE WAN TX
+            styles:
+              card:
+                - min-height: 88px
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:button-card
+            template: heimdall_metric
+            entity: sensor.wan_download_peak_24h
+            name: PEAK DOWNLOAD
+            icon: mdi:chart-bell-curve-cumulative
+            variables:
+              unit: ' Mbps'
+              decimals: 2
+              status: ROLLING 24H MAX
+            styles:
+              card:
+                - min-height: 88px
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:button-card
+            template: heimdall_metric
+            entity: sensor.wan_upload_peak_24h
+            name: PEAK UPLOAD
+            icon: mdi:chart-bell-curve-cumulative
+            variables:
+              unit: ' Mbps'
+              decimals: 2
+              status: ROLLING 24H MAX
+            styles:
+              card:
+                - min-height: 88px
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:button-card
+            template: heimdall_metric
+            entity: sensor.dream_machine_pro_cloudflare_wan_latency
+            name: LATENCY // CLOUDFLARE
+            icon: mdi:cloud-outline
+            variables:
+              unit: ' ms'
+              decimals: 1
+              status: CURRENT PROBE
+            styles:
+              card:
+                - min-height: 88px
+              grid:
+                - grid-template-columns: 42px max-content
+                - justify-content: center
+                - column-gap: 8px
+              icon:
+                - justify-self: center
+              name:
+                - justify-self: center
+                - text-align: center
+              state:
+                - justify-self: center
+                - text-align: center
+              label:
+                - justify-self: center
+                - text-align: center
+            grid_options:
+              columns: 8
+              rows: auto
+          - type: custom:button-card
+            template: heimdall_metric
+            entity: sensor.dream_machine_pro_microsoft_wan_latency
+            name: LATENCY // MICROSOFT
+            icon: mdi:microsoft
+            variables:
+              unit: ' ms'
+              decimals: 1
+              status: CURRENT PROBE
+            styles:
+              card:
+                - min-height: 88px
+              grid:
+                - grid-template-columns: 42px max-content
+                - justify-content: center
+                - column-gap: 8px
+              icon:
+                - justify-self: center
+              name:
+                - justify-self: center
+                - text-align: center
+              state:
+                - justify-self: center
+                - text-align: center
+              label:
+                - justify-self: center
+                - text-align: center
+            grid_options:
+              columns: 8
+              rows: auto
+          - type: custom:button-card
+            template: heimdall_metric
+            entity: sensor.dream_machine_pro_google_wan_latency
+            name: LATENCY // GOOGLE
+            icon: mdi:google
+            variables:
+              unit: ' ms'
+              decimals: 1
+              status: CURRENT PROBE
+            styles:
+              card:
+                - min-height: 88px
+              grid:
+                - grid-template-columns: 42px max-content
+                - justify-content: center
+                - column-gap: 8px
+              icon:
+                - justify-self: center
+              name:
+                - justify-self: center
+                - text-align: center
+              state:
+                - justify-self: center
+                - text-align: center
+              label:
+                - justify-self: center
+                - text-align: center
+            grid_options:
+              columns: 8
+              rows: auto
+          - type: custom:button-card
+            template: heimdall_metric
+            entity: sensor.dream_machine_pro_cpu_utilisation_2
+            name: UDM CPU
+            icon: mdi:cpu-64-bit
+            variables:
+              unit: ' %'
+              decimals: 1
+              status: GATEWAY PROCESSOR
+            styles:
+              card:
+                - min-height: 88px
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:button-card
+            template: heimdall_metric
+            entity: sensor.dream_machine_pro_memory_utilisation_2
+            name: UDM MEMORY
+            icon: mdi:memory
+            variables:
+              unit: ' %'
+              decimals: 1
+              status: GATEWAY MEMORY
+            styles:
+              card:
+                - min-height: 88px
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:button-card
+            template: heimdall_metric
+            entity: sensor.usw_24_poe_cpu_utilisation
+            name: USW CPU
+            icon: mdi:cpu-64-bit
+            variables:
+              unit: ' %'
+              decimals: 1
+              status: SWITCH PROCESSOR
+            styles:
+              card:
+                - min-height: 88px
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:button-card
+            template: heimdall_metric
+            entity: sensor.usw_24_poe_memory_utilisation
+            name: USW MEMORY
+            icon: mdi:memory
+            variables:
+              unit: ' %'
+              decimals: 1
+              status: SWITCH MEMORY
+            styles:
+              card:
+                - min-height: 88px
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        column_span: 2
+        cards:
+          - type: custom:button-card
+            template: heimdall_section_title
+            name: UDM PRO PORTS
             icon: mdi:router-network
-          - !include udm_ports.yaml
+          - type: grid
+            columns: 6
+            square: false
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.dream_machine_pro_port_1_lan_link_speed
+                    name: PORT 1
+                    variables:
+                      traffic_base: udm_lan1
+                      status_entity: sensor.udm_lan1_operational_status
+                    triggers_update:
+                      - sensor.udm_lan1_in_bps
+                      - sensor.udm_lan1_out_bps
+                      - sensor.udm_lan1_operational_status
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.udm_lan1_in_bps
+                    variables:
+                      traffic_base: udm_lan1
+                    triggers_update:
+                      - sensor.udm_lan1_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.dream_machine_pro_port_3_link_speed
+                    name: PORT 3
+                    variables:
+                      traffic_base: udm_lan3
+                      status_entity: sensor.udm_lan3_operational_status
+                    triggers_update:
+                      - sensor.udm_lan3_in_bps
+                      - sensor.udm_lan3_out_bps
+                      - sensor.udm_lan3_operational_status
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.udm_lan3_in_bps
+                    variables:
+                      traffic_base: udm_lan3
+                    triggers_update:
+                      - sensor.udm_lan3_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.dream_machine_pro_port_5_link_speed
+                    name: PORT 5
+                    variables:
+                      traffic_base: udm_lan5
+                      status_entity: sensor.udm_lan5_operational_status
+                    triggers_update:
+                      - sensor.udm_lan5_in_bps
+                      - sensor.udm_lan5_out_bps
+                      - sensor.udm_lan5_operational_status
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.udm_lan5_in_bps
+                    variables:
+                      traffic_base: udm_lan5
+                    triggers_update:
+                      - sensor.udm_lan5_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.dream_machine_pro_port_7_link_speed
+                    name: PORT 7
+                    variables:
+                      traffic_base: udm_lan7
+                      status_entity: sensor.udm_lan7_operational_status
+                    triggers_update:
+                      - sensor.udm_lan7_in_bps
+                      - sensor.udm_lan7_out_bps
+                      - sensor.udm_lan7_operational_status
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.udm_lan7_in_bps
+                    variables:
+                      traffic_base: udm_lan7
+                    triggers_update:
+                      - sensor.udm_lan7_out_bps
+              - type: custom:button-card
+                color_type: blank-card
+                styles:
+                  card:
+                    - height: 137px
+                    - background: transparent
+                    - border: none
+                    - box-shadow: none
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.dream_machine_pro_sfp_1_link_speed
+                    name: SFP+ 1
+                    icon: mdi:wan
+                    variables:
+                      traffic_base: udm_sfp1
+                      status_entity: sensor.udm_sfp1_operational_status
+                    triggers_update:
+                      - sensor.udm_sfp1_in_bps
+                      - sensor.udm_sfp1_out_bps
+                      - sensor.udm_sfp1_operational_status
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.udm_sfp1_in_bps
+                    variables:
+                      traffic_base: udm_sfp1
+                    triggers_update:
+                      - sensor.udm_sfp1_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.dream_machine_pro_port_2_link_speed
+                    name: PORT 2
+                    variables:
+                      traffic_base: udm_lan2
+                      status_entity: sensor.udm_lan2_operational_status
+                    triggers_update:
+                      - sensor.udm_lan2_in_bps
+                      - sensor.udm_lan2_out_bps
+                      - sensor.udm_lan2_operational_status
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.udm_lan2_in_bps
+                    variables:
+                      traffic_base: udm_lan2
+                    triggers_update:
+                      - sensor.udm_lan2_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.dream_machine_pro_port_4_link_speed
+                    name: PORT 4
+                    variables:
+                      traffic_base: udm_lan4
+                      status_entity: sensor.udm_lan4_operational_status
+                    triggers_update:
+                      - sensor.udm_lan4_in_bps
+                      - sensor.udm_lan4_out_bps
+                      - sensor.udm_lan4_operational_status
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.udm_lan4_in_bps
+                    variables:
+                      traffic_base: udm_lan4
+                    triggers_update:
+                      - sensor.udm_lan4_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.dream_machine_pro_port_6_link_speed
+                    name: PORT 6
+                    variables:
+                      traffic_base: udm_lan6
+                      status_entity: sensor.udm_lan6_operational_status
+                    triggers_update:
+                      - sensor.udm_lan6_in_bps
+                      - sensor.udm_lan6_out_bps
+                      - sensor.udm_lan6_operational_status
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.udm_lan6_in_bps
+                    variables:
+                      traffic_base: udm_lan6
+                    triggers_update:
+                      - sensor.udm_lan6_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.dream_machine_pro_port_8_link_speed
+                    name: PORT 8
+                    variables:
+                      traffic_base: udm_lan8
+                      status_entity: sensor.udm_lan8_operational_status
+                    triggers_update:
+                      - sensor.udm_lan8_in_bps
+                      - sensor.udm_lan8_out_bps
+                      - sensor.udm_lan8_operational_status
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.udm_lan8_in_bps
+                    variables:
+                      traffic_base: udm_lan8
+                    triggers_update:
+                      - sensor.udm_lan8_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.dream_machine_pro_port_9_link_speed
+                    name: WAN
+                    icon: mdi:wan
+                    variables:
+                      traffic_base: udm_wan9
+                      status_entity: sensor.udm_wan9_operational_status
+                    triggers_update:
+                      - sensor.udm_wan9_in_bps
+                      - sensor.udm_wan9_out_bps
+                      - sensor.udm_wan9_operational_status
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.udm_wan9_in_bps
+                    variables:
+                      traffic_base: udm_wan9
+                    triggers_update:
+                      - sensor.udm_wan9_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.dream_machine_pro_sfp_2_link_speed
+                    name: SFP+ 2
+                    variables:
+                      traffic_base: udm_sfp2
+                      status_entity: sensor.udm_sfp2_operational_status
+                    triggers_update:
+                      - sensor.udm_sfp2_in_bps
+                      - sensor.udm_sfp2_out_bps
+                      - sensor.udm_sfp2_operational_status
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.udm_sfp2_in_bps
+                    variables:
+                      traffic_base: udm_sfp2
+                    triggers_update:
+                      - sensor.udm_sfp2_out_bps
+            grid_options:
+              columns: full
+              rows: auto
       - type: grid
         column_span: 2
         cards:
-          - type: heading
-            heading: USW Ports
+          - type: custom:button-card
+            template: heimdall_section_title
+            name: USW PORTS
             icon: mdi:network
-          - !include usw_ports.yaml
+          - type: grid
+            columns: 13
+            square: false
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_1_operational_status
+                    name: PORT 1
+                    variables:
+                      traffic_base: usw_port_1
+                      link_entity: sensor.usw_port_1_operational_status
+                      speed_entity: sensor.usw_24_poe_port_1_link_speed
+                      poe_entity: sensor.usw_24_poe_port_1_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_1_link_speed
+                      - sensor.usw_port_1_in_bps
+                      - sensor.usw_port_1_out_bps
+                      - sensor.usw_24_poe_port_1_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_1_in_bps
+                    variables:
+                      traffic_base: usw_port_1
+                    triggers_update:
+                      - sensor.usw_port_1_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_3_operational_status
+                    name: PORT 3
+                    variables:
+                      traffic_base: usw_port_3
+                      link_entity: sensor.usw_port_3_operational_status
+                      speed_entity: sensor.usw_24_poe_port_3_link_speed
+                      poe_entity: sensor.usw_24_poe_port_3_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_3_link_speed
+                      - sensor.usw_port_3_in_bps
+                      - sensor.usw_port_3_out_bps
+                      - sensor.usw_24_poe_port_3_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_3_in_bps
+                    variables:
+                      traffic_base: usw_port_3
+                    triggers_update:
+                      - sensor.usw_port_3_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_5_operational_status
+                    name: PORT 5
+                    variables:
+                      traffic_base: usw_port_5
+                      link_entity: sensor.usw_port_5_operational_status
+                      speed_entity: sensor.usw_24_poe_port_5_link_speed
+                      poe_entity: sensor.usw_24_poe_port_5_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_5_link_speed
+                      - sensor.usw_port_5_in_bps
+                      - sensor.usw_port_5_out_bps
+                      - sensor.usw_24_poe_port_5_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_5_in_bps
+                    variables:
+                      traffic_base: usw_port_5
+                    triggers_update:
+                      - sensor.usw_port_5_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_7_operational_status
+                    name: PORT 7
+                    variables:
+                      traffic_base: usw_port_7
+                      link_entity: sensor.usw_port_7_operational_status
+                      speed_entity: sensor.usw_24_poe_port_7_link_speed
+                      poe_entity: sensor.usw_24_poe_port_7_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_7_link_speed
+                      - sensor.usw_port_7_in_bps
+                      - sensor.usw_port_7_out_bps
+                      - sensor.usw_24_poe_port_7_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_7_in_bps
+                    variables:
+                      traffic_base: usw_port_7
+                    triggers_update:
+                      - sensor.usw_port_7_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_9_operational_status
+                    name: PORT 9
+                    variables:
+                      traffic_base: usw_port_9
+                      link_entity: sensor.usw_port_9_operational_status
+                      speed_entity: sensor.usw_24_poe_port_9_link_speed
+                      poe_entity: sensor.usw_24_poe_port_9_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_9_link_speed
+                      - sensor.usw_port_9_in_bps
+                      - sensor.usw_port_9_out_bps
+                      - sensor.usw_24_poe_port_9_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_9_in_bps
+                    variables:
+                      traffic_base: usw_port_9
+                    triggers_update:
+                      - sensor.usw_port_9_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_11_operational_status
+                    name: PORT 11
+                    variables:
+                      traffic_base: usw_port_11
+                      link_entity: sensor.usw_port_11_operational_status
+                      speed_entity: sensor.usw_24_poe_port_11_link_speed
+                      poe_entity: sensor.usw_24_poe_port_11_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_11_link_speed
+                      - sensor.usw_port_11_in_bps
+                      - sensor.usw_port_11_out_bps
+                      - sensor.usw_24_poe_port_11_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_11_in_bps
+                    variables:
+                      traffic_base: usw_port_11
+                    triggers_update:
+                      - sensor.usw_port_11_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_13_operational_status
+                    name: PORT 13
+                    variables:
+                      traffic_base: usw_port_13
+                      link_entity: sensor.usw_port_13_operational_status
+                      speed_entity: sensor.usw_24_poe_port_13_link_speed
+                      poe_entity: sensor.usw_24_poe_port_13_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_13_link_speed
+                      - sensor.usw_port_13_in_bps
+                      - sensor.usw_port_13_out_bps
+                      - sensor.usw_24_poe_port_13_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_13_in_bps
+                    variables:
+                      traffic_base: usw_port_13
+                    triggers_update:
+                      - sensor.usw_port_13_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_15_operational_status
+                    name: PORT 15
+                    variables:
+                      traffic_base: usw_port_15
+                      link_entity: sensor.usw_port_15_operational_status
+                      speed_entity: sensor.usw_24_poe_port_15_link_speed
+                      poe_entity: sensor.usw_24_poe_port_15_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_15_link_speed
+                      - sensor.usw_port_15_in_bps
+                      - sensor.usw_port_15_out_bps
+                      - sensor.usw_24_poe_port_15_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_15_in_bps
+                    variables:
+                      traffic_base: usw_port_15
+                    triggers_update:
+                      - sensor.usw_port_15_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_17_operational_status
+                    name: PORT 17
+                    variables:
+                      traffic_base: usw_port_17
+                      link_entity: sensor.usw_port_17_operational_status
+                      speed_entity: sensor.usw_24_poe_port_17_link_speed
+                    triggers_update:
+                      - sensor.usw_24_poe_port_17_link_speed
+                      - sensor.usw_port_17_in_bps
+                      - sensor.usw_port_17_out_bps
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_17_in_bps
+                    variables:
+                      traffic_base: usw_port_17
+                    triggers_update:
+                      - sensor.usw_port_17_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_19_operational_status
+                    name: PORT 19
+                    variables:
+                      traffic_base: usw_port_19
+                      link_entity: sensor.usw_port_19_operational_status
+                      speed_entity: sensor.usw_24_poe_port_19_link_speed
+                    triggers_update:
+                      - sensor.usw_24_poe_port_19_link_speed
+                      - sensor.usw_port_19_in_bps
+                      - sensor.usw_port_19_out_bps
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_19_in_bps
+                    variables:
+                      traffic_base: usw_port_19
+                    triggers_update:
+                      - sensor.usw_port_19_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_21_operational_status
+                    name: PORT 21
+                    variables:
+                      traffic_base: usw_port_21
+                      link_entity: sensor.usw_port_21_operational_status
+                      speed_entity: sensor.usw_24_poe_port_21_link_speed
+                    triggers_update:
+                      - sensor.usw_24_poe_port_21_link_speed
+                      - sensor.usw_port_21_in_bps
+                      - sensor.usw_port_21_out_bps
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_21_in_bps
+                    variables:
+                      traffic_base: usw_port_21
+                    triggers_update:
+                      - sensor.usw_port_21_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_23_operational_status
+                    name: PORT 23
+                    variables:
+                      traffic_base: usw_port_23
+                      link_entity: sensor.usw_port_23_operational_status
+                      speed_entity: sensor.usw_24_poe_port_23_link_speed
+                    triggers_update:
+                      - sensor.usw_24_poe_port_23_link_speed
+                      - sensor.usw_port_23_in_bps
+                      - sensor.usw_port_23_out_bps
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_23_in_bps
+                    variables:
+                      traffic_base: usw_port_23
+                    triggers_update:
+                      - sensor.usw_port_23_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_sfp_1_operational_status
+                    name: SFP 1
+                    variables:
+                      traffic_base: usw_sfp_1
+                      link_entity: sensor.usw_sfp_1_operational_status
+                      speed_entity: sensor.usw_24_poe_sfp_1_link_speed
+                    triggers_update:
+                      - sensor.usw_24_poe_sfp_1_link_speed
+                      - sensor.usw_sfp_1_in_bps
+                      - sensor.usw_sfp_1_out_bps
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_sfp_1_in_bps
+                    variables:
+                      traffic_base: usw_sfp_1
+                    triggers_update:
+                      - sensor.usw_sfp_1_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_2_operational_status
+                    name: PORT 2
+                    variables:
+                      traffic_base: usw_port_2
+                      link_entity: sensor.usw_port_2_operational_status
+                      speed_entity: sensor.usw_24_poe_port_2_link_speed
+                      poe_entity: sensor.usw_24_poe_port_2_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_2_link_speed
+                      - sensor.usw_port_2_in_bps
+                      - sensor.usw_port_2_out_bps
+                      - sensor.usw_24_poe_port_2_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_2_in_bps
+                    variables:
+                      traffic_base: usw_port_2
+                    triggers_update:
+                      - sensor.usw_port_2_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_4_operational_status
+                    name: PORT 4
+                    variables:
+                      traffic_base: usw_port_4
+                      link_entity: sensor.usw_port_4_operational_status
+                      speed_entity: sensor.usw_24_poe_port_4_link_speed
+                      poe_entity: sensor.usw_24_poe_port_4_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_4_link_speed
+                      - sensor.usw_port_4_in_bps
+                      - sensor.usw_port_4_out_bps
+                      - sensor.usw_24_poe_port_4_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_4_in_bps
+                    variables:
+                      traffic_base: usw_port_4
+                    triggers_update:
+                      - sensor.usw_port_4_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_6_operational_status
+                    name: PORT 6
+                    variables:
+                      traffic_base: usw_port_6
+                      link_entity: sensor.usw_port_6_operational_status
+                      speed_entity: sensor.usw_24_poe_port_6_link_speed
+                      poe_entity: sensor.usw_24_poe_port_6_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_6_link_speed
+                      - sensor.usw_port_6_in_bps
+                      - sensor.usw_port_6_out_bps
+                      - sensor.usw_24_poe_port_6_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_6_in_bps
+                    variables:
+                      traffic_base: usw_port_6
+                    triggers_update:
+                      - sensor.usw_port_6_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_8_operational_status
+                    name: PORT 8
+                    variables:
+                      traffic_base: usw_port_8
+                      link_entity: sensor.usw_port_8_operational_status
+                      speed_entity: sensor.usw_24_poe_port_8_link_speed
+                      poe_entity: sensor.usw_24_poe_port_8_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_8_link_speed
+                      - sensor.usw_port_8_in_bps
+                      - sensor.usw_port_8_out_bps
+                      - sensor.usw_24_poe_port_8_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_8_in_bps
+                    variables:
+                      traffic_base: usw_port_8
+                    triggers_update:
+                      - sensor.usw_port_8_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_10_operational_status
+                    name: PORT 10
+                    variables:
+                      traffic_base: usw_port_10
+                      link_entity: sensor.usw_port_10_operational_status
+                      speed_entity: sensor.usw_24_poe_port_10_link_speed
+                      poe_entity: sensor.usw_24_poe_port_10_poe_power
+                      
+                    triggers_update:
+                      - sensor.usw_24_poe_port_10_link_speed
+                      - sensor.usw_port_10_in_bps
+                      - sensor.usw_port_10_out_bps
+                      - sensor.usw_24_poe_port_10_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_10_in_bps
+                    variables:
+                      traffic_base: usw_port_10
+                    triggers_update:
+                      - sensor.usw_port_10_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_12_operational_status
+                    name: PORT 12
+                    variables:
+                      traffic_base: usw_port_12
+                      link_entity: sensor.usw_port_12_operational_status
+                      speed_entity: sensor.usw_24_poe_port_12_link_speed
+                      poe_entity: sensor.usw_24_poe_port_12_poe_power
+                      
+                    triggers_update:
+                      - sensor.usw_24_poe_port_12_link_speed
+                      - sensor.usw_port_12_in_bps
+                      - sensor.usw_port_12_out_bps
+                      - sensor.usw_24_poe_port_12_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_12_in_bps
+                    variables:
+                      traffic_base: usw_port_12
+                    triggers_update:
+                      - sensor.usw_port_12_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_14_operational_status
+                    name: PORT 14
+                    variables:
+                      traffic_base: usw_port_14
+                      link_entity: sensor.usw_port_14_operational_status
+                      speed_entity: sensor.usw_24_poe_port_14_link_speed
+                      poe_entity: sensor.usw_24_poe_port_14_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_14_link_speed
+                      - sensor.usw_port_14_in_bps
+                      - sensor.usw_port_14_out_bps
+                      - sensor.usw_24_poe_port_14_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_14_in_bps
+                    variables:
+                      traffic_base: usw_port_14
+                    triggers_update:
+                      - sensor.usw_port_14_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_16_operational_status
+                    name: PORT 16
+                    variables:
+                      traffic_base: usw_port_16
+                      link_entity: sensor.usw_port_16_operational_status
+                      speed_entity: sensor.usw_24_poe_port_16_link_speed
+                      poe_entity: sensor.usw_24_poe_port_16_poe_power
+                    triggers_update:
+                      - sensor.usw_24_poe_port_16_link_speed
+                      - sensor.usw_port_16_in_bps
+                      - sensor.usw_port_16_out_bps
+                      - sensor.usw_24_poe_port_16_poe_power
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_16_in_bps
+                    variables:
+                      traffic_base: usw_port_16
+                    triggers_update:
+                      - sensor.usw_port_16_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_18_operational_status
+                    name: PORT 18
+                    variables:
+                      traffic_base: usw_port_18
+                      link_entity: sensor.usw_port_18_operational_status
+                      speed_entity: sensor.usw_24_poe_port_18_link_speed
+                    triggers_update:
+                      - sensor.usw_24_poe_port_18_link_speed
+                      - sensor.usw_port_18_in_bps
+                      - sensor.usw_port_18_out_bps
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_18_in_bps
+                    variables:
+                      traffic_base: usw_port_18
+                    triggers_update:
+                      - sensor.usw_port_18_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_20_operational_status
+                    name: PORT 20
+                    variables:
+                      traffic_base: usw_port_20
+                      link_entity: sensor.usw_port_20_operational_status
+                      speed_entity: sensor.usw_24_poe_port_20_link_speed
+                    triggers_update:
+                      - sensor.usw_24_poe_port_20_link_speed
+                      - sensor.usw_port_20_in_bps
+                      - sensor.usw_port_20_out_bps
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_20_in_bps
+                    variables:
+                      traffic_base: usw_port_20
+                    triggers_update:
+                      - sensor.usw_port_20_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_22_operational_status
+                    name: PORT 22
+                    variables:
+                      traffic_base: usw_port_22
+                      link_entity: sensor.usw_port_22_operational_status
+                      speed_entity: sensor.usw_24_poe_port_22_link_speed
+                    triggers_update:
+                      - sensor.usw_24_poe_port_22_link_speed
+                      - sensor.usw_port_22_in_bps
+                      - sensor.usw_port_22_out_bps
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_22_in_bps
+                    variables:
+                      traffic_base: usw_port_22
+                    triggers_update:
+                      - sensor.usw_port_22_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_port_24_operational_status
+                    name: PORT 24
+                    variables:
+                      traffic_base: usw_port_24
+                      link_entity: sensor.usw_port_24_operational_status
+                      speed_entity: sensor.usw_24_poe_port_24_link_speed
+                    triggers_update:
+                      - sensor.usw_24_poe_port_24_link_speed
+                      - sensor.usw_port_24_in_bps
+                      - sensor.usw_port_24_out_bps
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_port_24_in_bps
+                    variables:
+                      traffic_base: usw_port_24
+                    triggers_update:
+                      - sensor.usw_port_24_out_bps
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    template: udm_port_status
+                    entity: sensor.usw_sfp_2_operational_status
+                    name: SFP 2
+                    variables:
+                      traffic_base: usw_sfp_2
+                      link_entity: sensor.usw_sfp_2_operational_status
+                      speed_entity: sensor.usw_24_poe_sfp_2_link_speed
+                    triggers_update:
+                      - sensor.usw_24_poe_sfp_2_link_speed
+                      - sensor.usw_sfp_2_in_bps
+                      - sensor.usw_sfp_2_out_bps
+                  - type: custom:button-card
+                    template: udm_port_traffic_strip
+                    entity: sensor.usw_sfp_2_in_bps
+                    variables:
+                      traffic_base: usw_sfp_2
+                    triggers_update:
+                      - sensor.usw_sfp_2_out_bps
