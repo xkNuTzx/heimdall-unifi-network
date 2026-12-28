@@ -4,6 +4,14 @@ Home Assistant YAML for a WAN summary and physical port panels, shared from an e
 
 **Start with [START-HERE.md](START-HERE.md).** It walks you through SNMP community setup, installing the tools, gathering interface/entity mappings, placing files and checking the result before use.
 
+## Which dashboard version is shared?
+
+This repository shares selected **Network sections from my original YAML dashboard**, together with their SNMP monitoring packages and required button-card templates.
+
+My current HEIMDALL dashboard was subsequently converted to a **JavaScript custom-card implementation**. That later dashboard is not included here. Installing this repository reproduces the shared YAML Network panels, not the complete original dashboard or the current JavaScript layout.
+
+The JavaScript expressions embedded in the supplied button-card YAML are part of the original card configuration; they are not the later standalone HEIMDALL JavaScript dashboard.
+
 ## Included
 
 - WAN download/upload rates and rolling 24-hour peaks.

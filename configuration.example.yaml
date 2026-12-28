@@ -3,6 +3,11 @@
 homeassistant:
   packages: !include_dir_named packages
 
+# Registers the standalone YAML dashboard provided in this repository.
+# lovelace: is ACTIVE configuration below, not a commented example.
+# The later HEIMDALL JavaScript custom-card dashboard is not included.
+# If embedding these panels into an existing dashboard, follow USER-GUIDE.md
+# instead of registering a second standalone dashboard.
 lovelace:
   dashboards:
     unifi-network:

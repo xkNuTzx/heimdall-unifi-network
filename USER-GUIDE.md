@@ -4,6 +4,10 @@ Recipient bundle v1.1 • 28 December 2026
 
 Begin with START-HERE.md for the recipient workflow and AI-SETUP-PROMPT.txt for the copy-and-paste assistant prompt. This file is the detailed technical reference.
 
+## Source and current dashboard
+
+The supplied Network sections come from the owner's original YAML dashboard. The later/current HEIMDALL dashboard was converted to a JavaScript custom-card implementation and is not distributed in this bundle. This repository contains selected YAML panels, not every section of either complete dashboard. JavaScript expressions inside button-card templates do not make this the later JavaScript dashboard.
+
 ## What this contains
 
 This is a standalone sharing bundle for the WAN summary, UDM port panel and USW port panel. It contains only four Network-related button-card templates, extracted from the supplied dashboard. It excludes other views, family details, cameras, Wi-Fi names and personal device inventories.

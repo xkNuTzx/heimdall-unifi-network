@@ -23,6 +23,10 @@ This package shares an existing Home Assistant Network dashboard: gateway ports,
 
 The YAML is a starting configuration, not a universal device discovery system. Do not install it unchanged with placeholder addresses.
 
+## Dashboard version
+
+These files share selected Network panels from the original YAML dashboard. The owner's current HEIMDALL dashboard uses a later JavaScript custom-card implementation, which is not part of this repository. Follow this guide for the shared YAML panels; it does not install the current complete HEIMDALL interface.
+
 ## Before you start
 
 Use a copy of these files; keep the downloaded originals unchanged.
