@@ -1,0 +1,16 @@
+# Merge these keys with your existing /config/configuration.yaml.
+# Do not replace your complete configuration with this example.
+homeassistant:
+  packages: !include_dir_named packages
+
+lovelace:
+  dashboards:
+    unifi-network:
+      mode: yaml
+      title: UniFi Network
+      icon: mdi:network
+      show_in_sidebar: true
+      filename: dashboard/network_dashboard.yaml
+
+# Resource registration is explained in USER-GUIDE.md.
+

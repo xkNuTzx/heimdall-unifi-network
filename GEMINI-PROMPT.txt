@@ -1,0 +1,55 @@
+I want to reproduce the Network sections in the supplied Home Assistant bundle.
+
+Read START-HERE.md, USER-GUIDE.md, ENTITY-MAPPING.csv and the supplied YAML before proposing changes.
+
+Scope:
+- UDM port panel.
+- USW port panel.
+- WAN throughput and rolling peaks.
+- Existing latency, CPU, memory and PoE cards.
+- Only the four included Network button-card templates.
+
+Do not add other integrations, equipment or dashboard features. The source hardware is a UDM Pro and USW-24-PoE. Adapt to my verified hardware without assuming the source indexes or entity IDs match mine.
+
+Work in this order:
+1. Inventory raw SNMP and native UniFi inputs.
+2. Establish physical port-to-ifIndex mappings and direction.
+3. Verify units and rate normalization.
+4. Document the gateway, switch, WAN and port data model.
+5. Trace the supplied meaning/abstraction and presentation contracts.
+6. Adapt the existing cards after those dependencies are verified.
+
+First ask for my computer operating system, hardware/firmware versions, Home Assistant version, active WAN port, switch uplink and button-card resource URL. Help me install/use Net-SNMP on my own computer if necessary. Do not assume I can run snmpwalk in the Home Assistant terminal.
+
+Help me collect the six targeted SNMP tables for BOTH devices, then controlled-transfer counter comparisons and a safe spare-port link test if needed. Use the commands in START-HERE.md. Do not request a full SNMP walk.
+
+Ask for my relevant native UniFi Network entity IDs and units. Use the supplied Jinja inventory template if useful. Enable any available required entities before concluding they are missing. Complete ENTITY-MAPPING.csv using my actual evidence.
+
+Never ask me to upload SNMP community strings, passwords, tokens, secrets.yaml, HA backups or full integration diagnostics. Use placeholders in outputs and !secret in configuration. I will enter real secrets locally.
+
+Check every required input. Do not guess interface mappings, sensor names, link speed or unsupported metrics. Treat timeout, noSuchObject/noSuchInstance and zero counter values as different results. Explain any unavailable metric and omit its affected card only with a clear explanation.
+
+Then adapt the supplied YAML:
+- Change only the relevant OID index suffixes.
+- Select my actual WAN and switch-uplink sources, correcting direction.
+- Replace native entity references everywhere, including entity, variables and triggers_update.
+- Preserve package-produced entity names where possible; update every downstream reference if changed.
+- Preserve existing configuration, secrets, resource registrations and package loaders.
+- Do not create duplicate statistics helpers.
+- Preserve the four included templates and document their existing display limitations.
+
+Use YAML and existing integrations. Keep the supplied button-card expressions. Do not create Python, AppDaemon or custom integrations. Do not silently redesign the original display.
+
+In particular, an idle connected port can appear OFF in this v1 because its display is activity-based. This is not verified physical disconnection. status_entity in the UDM cards does not currently drive the label. Do not claim otherwise or use these labels for automation.
+
+Provide:
+1. Verified physical-port/ifIndex/source-entity mapping and unresolved assumptions.
+2. Complete adapted YAML files.
+3. Exact file destinations and non-destructive configuration merge instructions.
+4. One representative port validation before expanding to both grids.
+5. Configuration-check, restart and dashboard refresh steps.
+6. Throughput, direction, speed, PoE and rolling-peak checks.
+7. Rollback instructions and a completion checklist.
+
+Have me perform the local checks and report results at each dependency boundary. If something fails, troubleshoot that layer before generating more dashboard code. Do not refer me back to the person who shared the files for information that can be discovered from my own devices.
+

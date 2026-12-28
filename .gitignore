@@ -1,0 +1,38 @@
+# Credentials and local Home Assistant state
+secrets.yaml
+secrets.yml
+**/secrets.yaml
+**/secrets.yml
+.env
+.env.*
+.storage/
+**/.storage/
+*.db
+*.db-*
+*.log
+*.pem
+*.key
+
+# Local observations; retain only the blank examples
+LOCAL-DETAILS.md
+LOCAL-DETAILS.private.md
+ENTITY-MAPPING.completed.csv
+snmp-results/
+gateway/
+switch/
+**/ifname.txt
+**/ifdescr.txt
+**/operstatus.txt
+**/highspeed.txt
+**/in-octets*.txt
+**/out-octets*.txt
+
+# Generated archives and editor files
+*.zip
+*.tar
+*.tar.gz
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
