@@ -2,7 +2,7 @@
 
 Recipient bundle v1.1 • 28 December 2026
 
-Begin with START-HERE.md for the recipient workflow and GEMINI-PROMPT.txt for the copy-and-paste assistant prompt. This file is the detailed technical reference.
+Begin with START-HERE.md for the recipient workflow and AI-SETUP-PROMPT.txt for the copy-and-paste assistant prompt. This file is the detailed technical reference.
 
 ## What this contains
 
@@ -299,4 +299,3 @@ Configuration references checked on 28 December 2026:
 - [Ubiquiti SNMP monitoring](https://help.ui.com/hc/en-us/articles/33502980942615-SNMP-Monitoring-in-UniFi-Network) — compatible devices and SNMP settings.
 
 The bundle is an extraction of the supplied sanitized files, plus installation scaffolding and this guide. Static validation is recorded in VALIDATION.md. It has not been deployed to the recipient's Home Assistant or tested against their equipment. Hardware, permissions, native entity availability and physical interface mappings remain installation-specific.
-

@@ -10,7 +10,7 @@ Home Assistant YAML for a WAN summary and physical port panels, shared from an e
 - UDM Pro and USW-24-PoE port grids with traffic, speed and optional PoE.
 - Existing latency, CPU and memory cards.
 - Two SNMP monitoring packages and four Network-only button-card templates.
-- A recipient guide, [Gemini prompt](GEMINI-PROMPT.txt), [entity-mapping worksheet](ENTITY-MAPPING.csv) and configuration examples.
+- A recipient guide, [AI setup prompt](AI-SETUP-PROMPT.txt), [entity-mapping worksheet](ENTITY-MAPPING.csv) and configuration examples.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ The supplied YAML contains placeholders for device addresses and references a lo
 
 1. Download or clone the repository.
 2. Follow [START-HERE.md](START-HERE.md).
-3. If using Gemini, provide the supplied files and [GEMINI-PROMPT.txt](GEMINI-PROMPT.txt).
+3. If using an AI assistant, provide the supplied files and [AI-SETUP-PROMPT.txt](AI-SETUP-PROMPT.txt).
 4. Collect the targeted SNMP tables and relevant native entities from your own devices.
 5. Adapt and validate the configuration before installing it.
 
@@ -35,7 +35,7 @@ See [USER-GUIDE.md](USER-GUIDE.md) for detailed file destinations, configuration
 | packages/ | Backend SNMP, rate and statistics sensors |
 | dashboard/ | Three Network sections, four templates and standalone dashboard wrapper |
 | START-HERE.md | Recipient workflow and local SNMP checks |
-| GEMINI-PROMPT.txt | Copy-and-paste assistant instructions |
+| AI-SETUP-PROMPT.txt | Copy-and-paste assistant instructions |
 | ENTITY-MAPPING.csv | Blank worksheet for mapping native entities |
 | LOCAL-DETAILS.example.md | Blank worksheet for local equipment details |
 | configuration.example.yaml | Configuration merge example |
@@ -57,4 +57,3 @@ The sharing bundle has passed dependency checks, template-expression syntax chec
 Include the relevant sanitized YAML, Home Assistant and device versions, the expected behavior and the observed behavior. Review attachments for personal names and credentials before sharing them.
 
 Keep secrets.yaml, tokens, passwords, full backups, complete integration diagnostics, filled-in local worksheets and unreviewed SNMP results private.
-

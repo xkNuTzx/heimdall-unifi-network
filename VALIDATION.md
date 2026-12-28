@@ -4,7 +4,7 @@
 
 ## Recipient bundle v1.1
 
-Added START-HERE.md, GEMINI-PROMPT.txt and LOCAL-DETAILS.example.md. Updated the detailed guide's entry instructions. Verified all nine YAML files are byte-for-byte unchanged from the previous sharing bundle. The recipient instructions include targeted read-only SNMP commands, local observations and the entity inventory template. They introduce no extra integrations or dashboard functionality.
+Added START-HERE.md, AI-SETUP-PROMPT.txt and LOCAL-DETAILS.example.md. Updated the detailed guide's entry instructions. Verified all nine YAML files are byte-for-byte unchanged from the previous sharing bundle. The recipient instructions include targeted read-only SNMP commands, local observations and the entity inventory template. They introduce no extra integrations or dashboard functionality.
 
 ## Completed checks
 
@@ -26,4 +26,3 @@ These are dependency, text and JavaScript syntax checks. A YAML parser was unava
 Run Home Assistant's configuration check before restarting. Verify native entity IDs, permissions, SNMP responses, interface identity, direction and physical-link behavior on the recipient's own equipment. The dashboard has not been deployed or tested live here.
 
 Known inherited display limitations are documented in USER-GUIDE.md, including idle ports appearing OFF and unavailable traffic being treated as zero.
-

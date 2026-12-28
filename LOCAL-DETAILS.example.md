@@ -35,5 +35,4 @@ Keep a private working copy. Do not add passwords, SNMP communities or tokens.
 - Configuration check result:
 - Backup / rollback location:
 
-Provide the relevant targeted SNMP output and completed ENTITY-MAPPING.csv to Gemini after reviewing them for personal names.
-
+Provide the relevant targeted SNMP output and completed ENTITY-MAPPING.csv to your AI assistant after reviewing them for personal names.

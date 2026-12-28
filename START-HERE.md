@@ -4,14 +4,14 @@ Recipient instructions • Bundle v1.1 • 28 December 2026
 
 This package shares an existing Home Assistant Network dashboard: gateway ports, switch ports, WAN traffic and the related telemetry cards. It is based on a UDM Pro and USW-24-PoE. Your device addresses, interface indexes and Home Assistant entity IDs must be checked locally.
 
-**Follow this order: collect your inputs → ask Gemini to adapt the files → validate one port → install and verify the panels.**
+**Follow this order: collect your inputs → ask your AI assistant to adapt the files → validate one port → install and verify the panels.**
 
 ## What you have received
 
 | File / folder | Use |
 | --- | --- |
 | START-HERE.md | Follow these recipient instructions first. |
-| GEMINI-PROMPT.txt | Copy this entire prompt into Gemini. |
+| AI-SETUP-PROMPT.txt | Copy this entire prompt into your AI assistant. |
 | LOCAL-DETAILS.example.md | Fill out a local copy with your equipment and observations. |
 | USER-GUIDE.md | Detailed installation, mapping, limitations, troubleshooting and rollback reference. |
 | ENTITY-MAPPING.csv | Match each source native entity to your own entity ID. |
@@ -23,11 +23,11 @@ This package shares an existing Home Assistant Network dashboard: gateway ports,
 
 The YAML is a starting configuration, not a universal device discovery system. Do not install it unchanged with placeholder addresses.
 
-## 1. Start your Gemini session
+## 1. Start your AI chat session
 
-Upload the sanitized YAML and documentation, or the ZIP if Gemini can inspect it. If it cannot inspect ZIP files, extract the archive on your own computer and upload its files.
+Upload the sanitized YAML and documentation, or the ZIP if your AI assistant can inspect it. If it cannot inspect ZIP files, extract the archive on your own computer and upload its files.
 
-Paste the complete contents of GEMINI-PROMPT.txt. Gemini should help you work through the steps below using your own equipment. Keep USER-GUIDE.md available for detailed instructions.
+Paste the complete contents of AI-SETUP-PROMPT.txt. Your AI assistant should help you work through the steps below using your own equipment. Keep USER-GUIDE.md available for detailed instructions.
 
 ## 2. Record your local environment
 
@@ -42,7 +42,7 @@ Copy LOCAL-DETAILS.example.md to a private working file and record:
 - Whether the UniFi Network integration is connected.
 - Whether custom:button-card is installed and its registered resource URL.
 
-Use consistent placeholders if you do not want to share management addresses with Gemini. For example, GATEWAY_IP and SWITCH_IP. Enter actual addresses into the finished YAML locally. Never enter passwords or community strings in the worksheet you upload.
+Use consistent placeholders if you do not want to share management addresses with your AI assistant. For example, GATEWAY_IP and SWITCH_IP. Enter actual addresses into the finished YAML locally. Never enter passwords or community strings in the worksheet you upload.
 
 ## 3. Prepare the existing integrations and SNMP access
 
@@ -50,13 +50,13 @@ In your own Home Assistant, connect the built-in UniFi Network integration using
 
 On your UniFi devices, enable SNMP v2c using your own read-only community. Allow your test computer and Home Assistant to reach each management address on UDP 161. Verify each device independently; a working switch does not prove the gateway supports the same OIDs.
 
-Store the community locally. Keep the actual value out of your Gemini conversation.
+Store the community locally. Keep the actual value out of your AI chat.
 
 ## 4. Prepare snmpwalk on your own computer
 
 Use Net-SNMP's snmpwalk utility from a computer on a network that can reach the devices. You do not need to SSH into the gateway, and you do not need to install snmpwalk inside Home Assistant.
 
-Tell Gemini your operating system and ask it to confirm the appropriate installation steps and executable path. Typical routes are:
+Tell your AI assistant your operating system and ask it to confirm the appropriate installation steps and executable path. Typical routes are:
 
 | Computer | Tool route |
 | --- | --- |
@@ -96,13 +96,13 @@ Then open the terminal in the switch folder and repeat all six commands using th
 
 The last number in each returned OID is the ifIndex used to join the tables. It is not necessarily the front-panel port number.
 
-Review outputs for personal interface names/descriptions before sharing them. Provide the relevant six tables for each device to Gemini, labelled gateway or switch. Do not send a full SNMP walk, filled-in command history, secrets.yaml or unrelated system tables.
+Review outputs for personal interface names/descriptions before sharing them. Provide the relevant six tables for each device to your AI assistant, labelled gateway or switch. Do not send a full SNMP walk, filled-in command history, secrets.yaml or unrelated system tables.
 
-If a query times out, or reports an unsupported object, tell Gemini the exact error. A valid zero counter is a different result. Stop and resolve SNMP access/support before trying to compensate in dashboard YAML.
+If a query times out, or reports an unsupported object, tell your AI assistant the exact error. A valid zero counter is a different result. Stop and resolve SNMP access/support before trying to compensate in dashboard YAML.
 
 ## 6. Confirm physical interface identity and direction
 
-Tell Gemini which ports you believe are the WAN and switch uplink. Interface names alone are not enough evidence.
+Tell your AI assistant which ports you believe are the WAN and switch uplink. Interface names alone are not enough evidence.
 
 1. Keep your first counter snapshots.
 2. Start a controlled internet download through a known client. While it runs, capture fresh counter snapshots using the two commands below.
@@ -114,7 +114,7 @@ snmpwalk -v2c -c "COMMUNITY" -On -t 3 -r 1 DEVICE_IP .1.3.6.1.2.1.31.1.1.1.6 > i
 snmpwalk -v2c -c "COMMUNITY" -On -t 3 -r 1 DEVICE_IP .1.3.6.1.2.1.31.1.1.1.10 > out-octets-after.txt
 ```
 
-Run this comparison for each device you need to map. Gemini should compare changes over the elapsed time, not interpret the cumulative counters themselves as a rate.
+Run this comparison for each device you need to map. Your AI assistant should compare changes over the elapsed time, not interpret the cumulative counters themselves as a rate.
 
 If physical link status still needs confirmation, use a safe spare LAN port for an unplug/replug observation and re-query operstatus. Keep WAN, management, Home Assistant uplinks and critical connections connected.
 
@@ -134,11 +134,11 @@ In Home Assistant open Developer Tools > Template and run:
 
 This inventories sensor IDs and units from the UniFi Network integration. It does not create or enable entities.
 
-From the result, give Gemini the relevant gateway/switch port speed, PoE, CPU, memory and WAN latency entities. Remove unrelated personal client names before uploading it. Enable required disabled entities where available. If the output is empty, first confirm the UniFi Network integration is configured and has loaded successfully.
+From the result, give your AI assistant the relevant gateway/switch port speed, PoE, CPU, memory and WAN latency entities. Remove unrelated personal client names before uploading it. Enable required disabled entities where available. If the output is empty, first confirm the UniFi Network integration is configured and has loaded successfully.
 
-Have Gemini complete ENTITY-MAPPING.csv with your real entity IDs. The included worksheet contains 60 native references in the original panels; your available equivalents depend on your devices. Missing metrics should be explained, not fabricated.
+Have your AI assistant complete ENTITY-MAPPING.csv with your real entity IDs. The included worksheet contains 60 native references in the original panels; your available equivalents depend on your devices. Missing metrics should be explained, not fabricated.
 
-## 8. Have Gemini prepare the adapted files
+## 8. Have your AI assistant prepare the adapted files
 
 Before installing anything, require:
 
@@ -187,4 +187,3 @@ The package includes everything from the shared setup needed as a starting point
 - [button-card installation](https://custom-cards.github.io/button-card/stable/installation/)
 
 See USER-GUIDE.md for detailed configuration references and rollback.
-
