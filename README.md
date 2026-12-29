@@ -1,4 +1,5 @@
 # HEIMDALL — UniFi Network dashboard
+![Downloads](https://img.shields.io/github/downloads/xkNuTzx/heimdall-unifi-network/total)
 
 Home Assistant YAML for a WAN summary and physical port panels, shared from an existing UDM Pro and USW-24-PoE setup.
 
